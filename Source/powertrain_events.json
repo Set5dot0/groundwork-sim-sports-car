@@ -1,0 +1,32 @@
+{
+  "sources": [
+    "coupe_powertrain_events.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "coupe_pickup_starter_state",
+      "address": 5444553277,
+      "original": "453abee7040000"
+    },
+    {
+      "symbol": "coupe_pickup_shift_event",
+      "address": 5444555553,
+      "original": "4183f90b0f8549010000"
+    },
+    {
+      "address": 5444737296,
+      "symbol": "coupe_filter_positional_powertrain_event",
+      "original": "488bb558030000"
+    }
+  ],
+  "symbols": {
+    "coupe_native_pickup_start_stop": 5444553498,
+    "coupe_native_pickup_start_done": 5444553666,
+    "coupe_native_pickup_start_compare": 5444553284,
+    "coupe_native_pickup_shift": 5444555563,
+    "coupe_native_other_shift": 5444555892,
+    "coupe_native_shift_done": 5444556110,
+    "coupe_native_next_positional_event": 5444737415,
+    "coupe_native_queue_positional_event": 5444737303
+  }
+}

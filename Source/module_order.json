@@ -1,0 +1,17 @@
+[
+  "core.json",
+  "purchased_identity.json",
+  "delivery_core.json",
+  "paid.json",
+  "artwork.json",
+  "buy_button.json",
+  "paid_transaction.json",
+  "details.json",
+  "hire.json",
+  "geometry.json",
+  "suspension.json",
+  "cockpit_engine.json",
+  "spatial_engine.json",
+  "powertrain_events.json",
+  "autoaudio.json"
+]

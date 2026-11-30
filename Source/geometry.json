@@ -1,0 +1,200 @@
+{
+  "sources": [
+    "coupe_wheel_geometry.S"
+  ],
+  "hooks": [
+    {
+      "address": 5495158989,
+      "symbol": "wheel_slope_distance",
+      "original": "f30f101d537f9303"
+    },
+    {
+      "address": 5495159137,
+      "symbol": "wheel_slope_grade",
+      "original": "f30f5e3dfbfc5502"
+    },
+    {
+      "address": 5495160290,
+      "symbol": "wheel_steering_base",
+      "original": "f3440f100579f85502"
+    },
+    {
+      "address": 5495160308,
+      "symbol": "wheel_steering_in",
+      "original": "f30f100d6cf85502"
+    },
+    {
+      "address": 5495160345,
+      "symbol": "wheel_steering_out",
+      "original": "f3440f58354af85502"
+    },
+    {
+      "address": 5495161511,
+      "symbol": "wheel_front_centres",
+      "original": "0f100d12509d03"
+    },
+    {
+      "address": 5495161526,
+      "symbol": "wheel_rear_centres",
+      "original": "0f100d13509d03"
+    },
+    {
+      "address": 5495162266,
+      "symbol": "wheel_rotated_height",
+      "original": "440f288c2420050000"
+    },
+    {
+      "address": 5495162385,
+      "symbol": "wheel_scalar_height",
+      "original": "f30f10156f159303"
+    },
+    {
+      "address": 5495165207,
+      "symbol": "wheel_contact_depth_a",
+      "original": "f30f100561e55502"
+    },
+    {
+      "address": 5495166076,
+      "symbol": "wheel_contact_depth_b",
+      "original": "f3440f100dfbe15502"
+    },
+    {
+      "address": 5495164767,
+      "symbol": "wheel_terrain_lead",
+      "original": "f30f1015c9949303"
+    },
+    {
+      "address": 5495170718,
+      "symbol": "wheel_angular_speed",
+      "original": "f30f5e0ddacf5502"
+    },
+    {
+      "address": 5495171713,
+      "symbol": "wheel_tread_speed",
+      "original": "f3440f590df6cb5502"
+    },
+    {
+      "address": 5495172369,
+      "symbol": "wheel_load_torque",
+      "original": "f30f590567c95502"
+    },
+    {
+      "address": 5495172442,
+      "symbol": "wheel_drive_torque",
+      "original": "f30f59151ec95502"
+    },
+    {
+      "address": 5495172782,
+      "symbol": "wheel_rolling_limit",
+      "original": "f30f1025cac75502"
+    },
+    {
+      "address": 5495172860,
+      "symbol": "wheel_slip_torque",
+      "original": "f30f5915b0ec9203"
+    },
+    {
+      "address": 5495174595,
+      "symbol": "wheel_contact_speed",
+      "original": "f30f5925b5c05502"
+    },
+    {
+      "address": 5495159301,
+      "symbol": "wheel_load_arm",
+      "original": "f30f590d73fc5502"
+    },
+    {
+      "address": 5495159311,
+      "symbol": "wheel_fallback_load_arm",
+      "original": "f30f100db9a99303"
+    },
+    {
+      "address": 5495173786,
+      "symbol": "wheel_all_speeds",
+      "original": "f30f590512e99203"
+    },
+    {
+      "address": 5495173898,
+      "symbol": "wheel_linked_radius",
+      "original": "c7442430e3a5bb3e"
+    },
+    {
+      "address": 5495165139,
+      "symbol": "wheel_shape_cast_a",
+      "original": "c74424300c02cb3ec7442428e3a5bb3ec7442420910f0a3e"
+    },
+    {
+      "address": 5495165997,
+      "symbol": "wheel_shape_cast_b",
+      "original": "c74424309bc4c03ec7442428e3a5bb3ec7442420910f0a3e"
+    },
+    {
+      "address": 5495150151,
+      "symbol": "wheel_sampler_entry",
+      "original": "4889d64889cf"
+    },
+    {
+      "address": 5495150302,
+      "symbol": "wheel_width_xz",
+      "original": "0f280d7bcc9303"
+    },
+    {
+      "address": 5495150317,
+      "symbol": "wheel_width_y",
+      "original": "f30f100d7bcc9303"
+    },
+    {
+      "address": 5495150558,
+      "symbol": "wheel_circumference",
+      "original": "0f59059bcb9303"
+    }
+  ],
+  "symbols": {
+    "wheel_stock_halfbase": 5555157032,
+    "wheel_stock_base": 5534348900,
+    "wheel_stock_negative_track": 5534348904,
+    "wheel_stock_positive_track": 5534348908,
+    "wheel_stock_front": 5555802816,
+    "wheel_stock_rear": 5555802832,
+    "wheel_stock_height": 5555133320,
+    "wheel_stock_radius": 5534348928,
+    "wheel_stock_neg_radius": 5555133364,
+    "wheel_stock_lead": 5555168304,
+    "wheel_stock_fallback_mass_arm": 5555168208,
+    "wheel_stock_abs": 5528120640,
+    "wheel_stock_width_xz": 5555168096,
+    "wheel_stock_width_y": 5555168112,
+    "wheel_stock_ring": 5555168128,
+    "wheel_probe_first_return": 5495163333,
+    "wheel_probe_last_return": 5495165884,
+    "wheel_end_slope_distance": 5495158997,
+    "wheel_end_slope_grade": 5495159145,
+    "wheel_end_steering_base": 5495160299,
+    "wheel_end_steering_in": 5495160316,
+    "wheel_end_steering_out": 5495160354,
+    "wheel_end_front_centres": 5495161518,
+    "wheel_end_rear_centres": 5495161533,
+    "wheel_end_rotated_height": 5495162275,
+    "wheel_end_scalar_height": 5495162393,
+    "wheel_end_contact_depth_a": 5495165215,
+    "wheel_end_contact_depth_b": 5495166085,
+    "wheel_end_terrain_lead": 5495164775,
+    "wheel_end_angular_speed": 5495170726,
+    "wheel_end_tread_speed": 5495171722,
+    "wheel_end_load_torque": 5495172377,
+    "wheel_end_drive_torque": 5495172450,
+    "wheel_end_rolling_limit": 5495172790,
+    "wheel_end_slip_torque": 5495172868,
+    "wheel_end_contact_speed": 5495174603,
+    "wheel_end_load_arm": 5495159309,
+    "wheel_end_fallback_load_arm": 5495159319,
+    "wheel_end_all_speeds": 5495173794,
+    "wheel_end_linked_radius": 5495173906,
+    "wheel_end_shape_cast_a": 5495165163,
+    "wheel_end_shape_cast_b": 5495166021,
+    "wheel_end_sampler_entry": 5495150157,
+    "wheel_end_width_xz": 5495150309,
+    "wheel_end_width_y": 5495150325,
+    "wheel_end_circumference": 5495150565
+  }
+}

@@ -1,0 +1,14 @@
+Orange Road Coupe
+Groundwork Simulator 0.1.4.7 campaign edition
+
+Exterior base by Artem Pismarev (Artem P), "Lamborghini Gallardo 2010".
+Licensed under Creative Commons Attribution 4.0 International.
+https://sketchfab.com/3d-models/lamborghini-gallardo-2010-ff0eb2242d0e42eb8b7034b4db639e56
+https://creativecommons.org/licenses/by/4.0/
+
+Modifications include removing the badges, refining the bodywork, applying
+orange paint, adjusting scale, integrating the cockpit and engine bay,
+reworking the wheels, rigging the body and steering, and baking vertex
+colors for Groundwork. V10 samples were synthesized for the coupe.
+
+The embedded asset reader was adapted from SetAName's Railway Shuttle.

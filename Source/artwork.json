@@ -1,0 +1,26 @@
+{
+  "sources": [
+    "coupe_showroom_artwork.c",
+    "coupe_showroom_artwork.S"
+  ],
+  "hooks": [
+    {
+      "address": 5433149820,
+      "symbol": "coupe_showroom_image_load",
+      "original": "45893c24488b4610"
+    },
+    {
+      "address": 5448493900,
+      "symbol": "coupe_showroom_image_card",
+      "original": "410fb67c2434410fb65c2435"
+    }
+  ],
+  "symbols": {
+    "coupe_showroom_image_load_continue": 5433149828,
+    "coupe_showroom_image_card_continue": 5448493912,
+    "coupe_showroom_image_fallback": 5448494200,
+    "coupe_showroom_image_apply": 5448494250,
+    "coupe_load_ui_image": 5421149600,
+    "coupe_drop_ui_arc": 5372337504
+  }
+}

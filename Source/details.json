@@ -1,0 +1,24 @@
+{
+  "sources": [
+    "coupe_showroom_details.S"
+  ],
+  "hooks": [
+    {
+      "address": 5448719712,
+      "symbol": "coupe_detail_header",
+      "original": "488d0da9545505"
+    },
+    {
+      "address": 5448723518,
+      "symbol": "coupe_detail_label",
+      "original": "488d0dcb455505"
+    }
+  ],
+  "symbols": {
+    "coupe_stock_dealer_names": 5538198032,
+    "coupe_detail_header_stock": 5448719719,
+    "coupe_detail_header_custom": 5448720352,
+    "coupe_detail_label_stock": 5448723525,
+    "coupe_detail_label_custom": 5448724096
+  }
+}

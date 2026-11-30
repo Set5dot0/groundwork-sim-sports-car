@@ -1,0 +1,7 @@
+*.cmd -text
+*.ps1 -text
+*.glb binary
+*.png binary
+*.wav binary
+*.exe binary
+*.zip binary

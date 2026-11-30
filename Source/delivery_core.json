@@ -1,0 +1,25 @@
+{
+  "sources": [
+    "coupe_delivery.S",
+    "coupe_delivery.c"
+  ],
+  "symbols": {
+    "coupe_native_deliver_vehicle": 5489478976,
+    "coupe_native_runtime_formatter": 5369201984,
+    "coupe_delivery_dispatch_resume": 5491402513
+  },
+  "hooks": [
+    {
+      "address": 5491402508,
+      "original": "e82fa6e2ff",
+      "symbol": "coupe_delivery_dispatch",
+      "transfer": "call"
+    },
+    {
+      "address": 5489479244,
+      "original": "e8efb6d4f8",
+      "symbol": "coupe_delivery_format_gate",
+      "transfer": "call"
+    }
+  ]
+}

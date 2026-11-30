@@ -1,0 +1,38 @@
+ORANGE ROAD COUPE
+Campaign edition for Groundwork Simulator 0.1.4.7, Windows x64
+Single-player mod
+
+INSTALL ONCE
+
+1. Close Groundwork Simulator and extract the whole ZIP.
+2. Double-click Install_Coupe.cmd. Select game.exe in your normal Steam
+   installation. Steam's Manage > Browse local files opens that folder.
+3. Once setup succeeds, start Groundwork using Play in Steam. Open your
+   regular single-player campaign or begin one on MAIN MAP v2.
+
+BUY AND DRIVE
+
+In the pause menu, open Machine Dealer > Machines & Equipment. Find
+Orange Road Coupe with the orange thumbnail. It costs EUR 100,000 in
+campaign funds. When you can afford it, leave a delivery bay clear and
+press Buy. The game delivers a new, owned coupe to an available bay.
+On MAIN MAP v2 the dealer uses the usual three delivery bays.
+
+The coupe has its own orange body, fitted collision, wheel contacts
+and suspension. Entering the car automatically starts its V10 audio.
+The included sound app follows the game process and closes when you quit.
+The usual PU-44 controls still apply. Some fleet or HUD labels may say
+PU-44. For another coupe, make another dealer purchase.
+
+COMPATIBILITY AND REMOVAL
+
+Setup recognizes the stock Windows 0.1.4.7 game and the known
+0.1.4.7 Menu Map Selector v0.3.2 installation. For the campaign edition, choose the Steam game folder
+even if you previously used a separate Proving Ground test copy.
+
+Steam updates can replace the modded executable. An updated game build
+needs a matching edition of this mod. Version 0.1.4.8 is pending.
+
+Close the game and run Remove_Coupe.cmd from this extracted download
+to remove the campaign edition. The installer and remover leave your
+save files alone. Keep a copy of your usual save before trying a mod.
