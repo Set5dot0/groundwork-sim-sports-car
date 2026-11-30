@@ -6,33 +6,33 @@
   ],
   "hooks": [
     {
-      "address": 5448493822,
+      "address": 5448494126,
       "symbol": "coupe_showroom_append_hook",
       "original": "488b85a0060000"
     },
     {
-      "address": 5448494657,
+      "address": 5448494961,
       "symbol": "coupe_showroom_name_debug",
-      "original": "e82abac402"
+      "original": "e81ad7c502"
     },
     {
-      "address": 5448498494,
+      "address": 5448498798,
       "symbol": "coupe_showroom_name_card",
-      "original": "e82dabc402"
+      "original": "e81dc8c502"
     },
     {
-      "address": 5448585670,
+      "address": 5448586054,
       "symbol": "coupe_showroom_select",
       "original": "0fb648010fb64002"
     }
   ],
   "symbols": {
-    "coupe_showroom_append_continue": 5448493829,
-    "coupe_showroom_debug_continue": 5448494662,
-    "coupe_showroom_card_continue": 5448498499,
-    "coupe_showroom_select_continue": 5448585678,
-    "coupe_showroom_select_noop": 5448581864,
-    "coupe_machine_display_name": 5494941808,
-    "coupe_showroom_reserve": 5524160512
+    "coupe_showroom_append_continue": 5448494133,
+    "coupe_showroom_debug_continue": 5448494966,
+    "coupe_showroom_card_continue": 5448498803,
+    "coupe_showroom_select_continue": 5448586062,
+    "coupe_showroom_select_noop": 5448582248,
+    "coupe_machine_display_name": 5495015056,
+    "coupe_showroom_reserve": 5524257088
   }
 }

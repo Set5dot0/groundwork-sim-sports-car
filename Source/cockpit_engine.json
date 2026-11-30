@@ -2,12 +2,12 @@
   "hooks": [
     {
       "symbol": "coupe_local_engine_gain",
-      "address": 5444566547,
+      "address": 5444566819,
       "original": "f3420f1114f8"
     }
   ],
   "symbols": {
-    "coupe_local_engine_gain_continue": 5444566553
+    "coupe_local_engine_gain_continue": 5444566825
   },
   "sources": [
     "coupe_cockpit_engine.S"

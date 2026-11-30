@@ -13,9 +13,9 @@ Buy a badge-free orange V10 coupe in the normal single-player campaign. It has f
 3. Click **Play** in Steam and load your normal single-player campaign.
 4. With **€100,000** and an open delivery bay, buy **Orange Lambo** under **Machine Dealer → Machines & Equipment**.
 
-To upgrade a standalone v0.1.0 installation, run `Install_Coupe.cmd` from the v0.1.1 ZIP. It checks your original backup before applying the new listing.
+For an existing standalone 0.1.4.7 install, run `Remove_Coupe.cmd` from this ZIP before installing on 0.1.4.8. It clears the earlier mod files and preserves an executable already updated by Steam.
 
-The installer supports the **Windows x64 edition of Groundwork Simulator 0.1.4.7**, including that version's Menu Map Selector v0.3.2 build. Version 0.1.4.8 requires a separate port. Use **Remove_Coupe.cmd** from the same extracted ZIP to restore the supported original executable. Steam updates can replace the modded executable.
+The v0.1.2 campaign installer supports the **Windows x64 edition of Groundwork Simulator 0.1.4.8**, including its matching Menu Map Selector build. Use **Remove_Coupe.cmd** from the same extracted ZIP to restore the supported original executable. Steam updates can replace the modded executable.
 
 ## Proving Ground edition
 
@@ -27,7 +27,7 @@ The test edition creates a separate game copy. It includes a preplaced coupe, a 
 
 The [Source folder](Source/) contains the native build code, vehicle registration, dealer integration, collision, suspension and the V10 companion source. The checkout also contains the rigged model, dealer image, audio samples and Windows installer scripts. Packaged campaign builds are listed under [Releases](https://github.com/Set5dot0/groundwork-sim-sports-car/releases).
 
-Offline tests verified the normal dealer debit, delivery to the first open bay, vehicle ownership and position after serialization, and V10 startup. A full Windows playtest is still pending.
+Offline checks verified the exact stock and map selector patches, their reverse transforms, the 0.1.4.8 player collision hook, and the embedded model and store artwork. A Windows gameplay test is still pending.
 
 ## Model credits
 

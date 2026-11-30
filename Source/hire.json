@@ -4,12 +4,12 @@
   ],
   "hooks": [
     {
-      "address": 5448732006,
+      "address": 5448732310,
       "symbol": "coupe_showroom_hire_eligibility",
       "original": "8885b8070000"
     }
   ],
   "symbols": {
-    "coupe_showroom_hire_continue": 5448732012
+    "coupe_showroom_hire_continue": 5448732316
   }
 }

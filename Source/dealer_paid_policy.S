@@ -1,5 +1,5 @@
 /*
- * Optional paid action policy for the isolated 0.1.4.7 proving ground.
+ * Optional paid action policy for the campaign dealer.
  * The separate showroom module owns descriptor storage and stamps 0xC7 on
  * byte 3 of its actual BuyStoreMachine action. Only this action can buy
  * the additional row. Native balance and delivery validation run normally.

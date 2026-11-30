@@ -4,19 +4,19 @@
   ],
   "hooks": [
     {
-      "address": 5448733031,
+      "address": 5448733335,
       "symbol": "coupe_write_buy_button",
       "original": "8885f0000000"
     },
     {
-      "address": 5448733047,
+      "address": 5448733351,
       "symbol": "coupe_compare_buy_button",
-      "original": "e8a48944fe"
+      "original": "e8748844fe"
     }
   ],
   "symbols": {
-    "coupe_buy_button_resume": 5448733037,
+    "coupe_buy_button_resume": 5448733341,
     "coupe_buy_action_equal": 5419670304,
-    "coupe_buy_compare_resume": 5448733052
+    "coupe_buy_compare_resume": 5448733356
   }
 }

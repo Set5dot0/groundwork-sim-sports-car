@@ -1,4 +1,4 @@
-"""Build the private 0.1.4.7 campaign dealer mod against each selected installed game."""
+"""Build the 0.1.4.8 campaign dealer mod against each selected installed game."""
 
 import argparse
 import json
@@ -106,7 +106,7 @@ def build(kind, source_path, model, card, modules, work):
     with source_path.open('rb') as stream:
         source_bytes = mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ)
     if sha256(source_bytes) != expected_hash:
-        raise ValueError(f'The supplied {kind} executable does not match Groundwork 0.1.4.7.')
+        raise ValueError(f'The supplied {kind} executable does not match Groundwork 0.1.4.8.')
     pe = PE(source_bytes)
     assert (pe.n_sections, pe.base, pe.raw_align, pe.section_align) == (count, 0x140000000, 0x200, 0x1000)
 
@@ -229,7 +229,7 @@ if __name__ == '__main__':
     for kind, source_path in inputs:
         assets, hooks, variant = build(kind, source_path, a.model, a.dealer_card, modules, a.work / kind)
         if combined is None:
-            combined = dict(gameVersion='0.1.4.7', assets=assets, hooks=hooks, variants=[])
+            combined = dict(gameVersion='0.1.4.8', assets=assets, hooks=hooks, variants=[])
         assert assets == combined['assets'] and hooks == combined['hooks']
         combined['variants'].append(variant)
     stage = a.work / 'Coupe_Native_Data.building'

@@ -107,7 +107,8 @@ function Read-InstallState {
     return $state
 }
 function Get-StateVariant([object]$State) {
-    $match = @($spec.variants | Where-Object {
+    $known = @($spec.variants) + @($spec.legacyVariants)
+    $match = @($known | Where-Object {
         $_.inputSha256 -eq $State.inputSha256 -and
         $State.outputSha256 -in @($_.outputSha256, $_.previousOutputSha256)
     })
@@ -224,6 +225,9 @@ try {
         throw 'Select the Groundwork Simulator installation containing game.exe and assets.pak.'
     }
     if ($state) {
+        if ($stateVariant.inputSha256 -notin @($spec.variants.inputSha256)) {
+            throw "Run Remove_Coupe.cmd from this ZIP to clear the previous game build, then run Install_Coupe.cmd again."
+        }
         if ($current -notin @($state.inputSha256, $stateVariant.outputSha256, $stateVariant.previousOutputSha256)) {
             throw 'Steam or another mod changed game.exe. This installer will not replace that build. Use the release matching the installed game.'
         }

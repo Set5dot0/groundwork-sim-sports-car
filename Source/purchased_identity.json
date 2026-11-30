@@ -10,53 +10,52 @@
   "hooks": [
     {
       "symbol": "coupe_body_pickup",
-      "address": 5446839638,
+      "address": 5446839910,
       "original": "bb15000000"
     },
     {
-      "address": 5493723175,
+      "address": 5493765607,
       "symbol": "coupe_rock_collision",
-      "original": "e8d4b40100",
+      "original": "e804c60100",
       "transfer": "call"
     },
     {
-      "address": 5493854456,
+      "address": 5493910535,
       "symbol": "coupe_rock_collision",
-      "original": "e803b4ffff",
+      "original": "e8e48fffff",
       "transfer": "call"
     },
     {
-      "address": 5493857976,
+      "address": 5493922215,
       "symbol": "coupe_rock_collision",
-      "original": "e843a6ffff",
+      "original": "e84462ffff",
       "transfer": "call"
     },
     {
       "symbol": "coupe_player_walk",
-      "address": 5490055874,
-      "original": "f30f10351a03e103"
+      "address": 5490074819,
+      "original": "4180bf0406000000"
     },
     {
-      "address": 5444533586,
+      "address": 5444533858,
       "symbol": "coupe_sound_tick",
       "original": "498b90482e0000"
     }
   ],
   "symbols": {
-    "coupe_body_stock": 5446839643,
-    "coupe_body_finish": 5446839554,
-    "coupe_stock_rock_specs": 5555912928,
-    "coupe_native_rock_collision": 5493835008,
-    "coupe_player_walk_stock_length": 5555133924,
-    "coupe_player_walk_stock": 5490055882,
-    "coupe_player_walk_solve": 5490056415,
-    "coupe_player_walk_cosf": 5523767370,
-    "coupe_player_walk_sinf": 5523767328,
-    "coupe_sound_continue": 5444533593,
-    "coupe_iat_create_mapping": 5527972280,
-    "coupe_iat_map_view": 5527972264,
-    "coupe_iat_close_handle": 5527972848,
-    "coupe_iat_pid": 5527972360,
-    "coupe_iat_qpc": 5527972632
+    "coupe_body_stock": 5446839915,
+    "coupe_body_finish": 5446839826,
+    "coupe_stock_rock_specs": 5556024064,
+    "coupe_native_rock_collision": 5493881840,
+    "coupe_player_walk_stock": 5490074827,
+    "coupe_player_walk_solve": 5490077553,
+    "coupe_player_walk_cosf": 5523863946,
+    "coupe_player_walk_sinf": 5523863904,
+    "coupe_sound_continue": 5444533865,
+    "coupe_iat_create_mapping": 5528066488,
+    "coupe_iat_map_view": 5528066472,
+    "coupe_iat_close_handle": 5528067056,
+    "coupe_iat_pid": 5528066568,
+    "coupe_iat_qpc": 5528066840
   }
 }

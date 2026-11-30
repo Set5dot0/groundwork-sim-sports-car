@@ -1,109 +1,109 @@
 {
   "hooks": [
     {
-      "address": 5495154493,
+      "address": 5495227741,
       "original": "e8ee070000",
       "symbol": "coupe_suspension_substep",
       "transfer": "call"
     },
     {
-      "address": 5495163133,
-      "original": "f3440f100d76ed5502",
+      "address": 5495236381,
+      "original": "f3440f100dc6545602",
       "symbol": "coupe_suspension_lower_probe"
     },
     {
-      "address": 5495163142,
-      "original": "f3440f10152dd35502",
+      "address": 5495236390,
+      "original": "f3440f1015c1545602",
       "symbol": "coupe_suspension_upper_probe"
     },
     {
-      "address": 5495163581,
-      "original": "f30f103d5b999303",
+      "address": 5495236829,
+      "original": "f30f103d7be49303",
       "symbol": "coupe_suspension_midpoint"
     },
     {
-      "address": 5495163647,
-      "original": "f3440f101574eb5502",
+      "address": 5495236895,
+      "original": "f3440f1015c4525602",
       "symbol": "coupe_suspension_lower_bracket"
     },
     {
-      "address": 5495163658,
-      "original": "488d0d17999303",
+      "address": 5495236906,
+      "original": "488d0d37e49303",
       "symbol": "coupe_suspension_quarters"
     },
     {
-      "address": 5495164462,
-      "original": "f3440f100d45e85502",
+      "address": 5495237710,
+      "original": "f3440f100d954f5602",
       "symbol": "coupe_suspension_lower_contact"
     },
     {
-      "address": 5495164480,
-      "original": "f3440f1015f3cd5502",
+      "address": 5495237728,
+      "original": "f3440f1015874f5602",
       "symbol": "coupe_suspension_upper_contact"
     },
     {
-      "address": 5495165307,
-      "original": "f30f100df9e45502",
+      "address": 5495238555,
+      "original": "f30f100d494c5602",
       "symbol": "coupe_suspension_lower_sweep"
     },
     {
-      "address": 5495165319,
-      "original": "f30f1005adca5502",
+      "address": 5495238567,
+      "original": "f30f1005414c5602",
       "symbol": "coupe_suspension_upper_sweep"
     },
     {
-      "address": 5495165381,
-      "original": "f3440f102daee45502",
+      "address": 5495238629,
+      "original": "f3440f102dfe4b5602",
       "symbol": "coupe_suspension_full_extension"
     },
     {
-      "address": 5495165633,
-      "original": "f20f102577919303",
+      "address": 5495238881,
+      "original": "f20f102597dc9303",
       "symbol": "coupe_suspension_lower_pair"
     },
     {
-      "address": 5495165644,
-      "original": "f20f10157c919303",
+      "address": 5495238892,
+      "original": "f20f10159cdc9303",
       "symbol": "coupe_suspension_upper_pair"
     },
     {
-      "address": 5495166536,
-      "original": "f30f1015d0e11e02",
+      "address": 5495239784,
+      "original": "f30f1015b0331f02",
       "symbol": "coupe_suspension_axle"
     },
     {
-      "address": 5495167147,
-      "original": "488d05c68b9303",
+      "address": 5495240395,
+      "original": "488d05e6d69303",
       "symbol": "coupe_suspension_speed_damping"
     }
   ],
   "symbols": {
-    "suspension_stock_extension": 5534348924,
-    "suspension_stock_compression": 5534342204,
-    "suspension_stock_midpoint": 5555168288,
-    "suspension_stock_quarters": 5555168296,
-    "suspension_stock_lower_pair": 5555168320,
-    "suspension_stock_upper_pair": 5555168336,
-    "suspension_stock_high_damping": 5555168376,
-    "suspension_stock_front_fast_rate": 5530744864,
-    "suspension_stock_front_share": 5555168356,
-    "suspension_stock_rear_share": 5555168364,
-    "suspension_native_substep": 5495156528,
-    "suspension_apply_axle": 5495166643,
-    "suspension_after_lower_probe": 5495163142,
-    "suspension_after_upper_probe": 5495163151,
-    "suspension_after_midpoint": 5495163589,
-    "suspension_after_lower_bracket": 5495163656,
-    "suspension_after_quarters": 5495163665,
-    "suspension_after_lower_contact": 5495164471,
-    "suspension_after_upper_contact": 5495164489,
-    "suspension_after_lower_sweep": 5495165315,
-    "suspension_after_upper_sweep": 5495165327,
-    "suspension_after_full_extension": 5495165390,
-    "suspension_after_lower_pair": 5495165641,
-    "suspension_after_upper_pair": 5495165652,
-    "suspension_after_axle": 5495166544,
-    "suspension_after_speed_damping": 5495167154
+    "suspension_stock_extension": 5534448620,
+    "suspension_stock_compression": 5534448624,
+    "suspension_stock_midpoint": 5555260768,
+    "suspension_stock_quarters": 5555260776,
+    "suspension_stock_lower_pair": 5555260800,
+    "suspension_stock_upper_pair": 5555260816,
+    "suspension_stock_high_damping": 5555260856,
+    "suspension_stock_front_fast_rate": 5530839072,
+    "suspension_stock_front_share": 5555260836,
+    "suspension_stock_rear_share": 5555260844,
+    "suspension_native_substep": 5495229776,
+    "suspension_apply_axle": 5495239891,
+    "suspension_after_lower_probe": 5495236390,
+    "suspension_after_upper_probe": 5495236399,
+    "suspension_after_midpoint": 5495236837,
+    "suspension_after_lower_bracket": 5495236904,
+    "suspension_after_quarters": 5495236913,
+    "suspension_after_lower_contact": 5495237719,
+    "suspension_after_upper_contact": 5495237737,
+    "suspension_after_lower_sweep": 5495238563,
+    "suspension_after_upper_sweep": 5495238575,
+    "suspension_after_full_extension": 5495238638,
+    "suspension_after_lower_pair": 5495238889,
+    "suspension_after_upper_pair": 5495238900,
+    "suspension_after_axle": 5495239792,
+    "suspension_after_speed_damping": 5495240402
   },
   "sources": [
     "coupe_suspension.S"

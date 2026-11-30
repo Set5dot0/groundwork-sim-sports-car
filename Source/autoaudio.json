@@ -1,9 +1,9 @@
 {
   "hooks": [],
   "symbols": {
-    "coupe_iat_module_name": 5527972776,
-    "coupe_iat_create_process": 5527972016,
-    "coupe_iat_wait": 5527972664
+    "coupe_iat_module_name": 5528066984,
+    "coupe_iat_create_process": 5528066224,
+    "coupe_iat_wait": 5528066872
   },
   "sources": [
     "coupe_companion_start.c"

@@ -1,5 +1,5 @@
 ORANGE LAMBO
-Campaign edition for Groundwork Simulator 0.1.4.7, Windows x64
+Campaign edition v0.1.2 for Groundwork Simulator 0.1.4.8, Windows x64
 Single-player mod
 
 INSTALL ONCE
@@ -10,9 +10,8 @@ INSTALL ONCE
 3. Once setup succeeds, start Groundwork using Play in Steam. Open your
    regular single-player campaign or begin one on MAIN MAP v2.
 
-If you installed the previous campaign release, run this installer over
-that installation. It verifies the install record and the original game
-backup before applying the menu rename.
+If the 0.1.4.7 campaign mod is still installed, run Remove_Coupe.cmd
+first to clear its verified support files, then run Install_Coupe.cmd.
 
 BUY AND DRIVE
 
@@ -30,12 +29,12 @@ PU-44. For another coupe, make another dealer purchase.
 
 COMPATIBILITY AND REMOVAL
 
-Setup recognizes the stock Windows 0.1.4.7 game and the known
-0.1.4.7 Menu Map Selector v0.3.2 installation. For the campaign edition, choose the Steam game folder
+Setup recognizes the stock Windows 0.1.4.8 game and the matching
+Menu Map Selector build. For the campaign edition, choose the Steam game folder
 even if you previously used a separate Proving Ground test copy.
 
 Steam updates can replace the modded executable. An updated game build
-needs a matching edition of this mod. Version 0.1.4.8 is pending.
+needs a matching edition of this mod.
 
 Close the game and run Remove_Coupe.cmd from this extracted download
 to remove the campaign edition. The installer and remover leave your

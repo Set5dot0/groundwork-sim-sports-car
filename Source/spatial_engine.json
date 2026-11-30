@@ -4,20 +4,20 @@
   ],
   "hooks": [
     {
-      "address": 5444763576,
+      "address": 5444763848,
       "symbol": "coupe_spatial_engine_layers",
       "original": "440fb6b40816060000"
     },
     {
-      "address": 5444766481,
+      "address": 5444766753,
       "symbol": "coupe_spatial_engine_retire",
       "original": "80b80406000001"
     }
   ],
   "symbols": {
-    "coupe_spatial_resolve_layers": 5444763585,
-    "coupe_spatial_next_machine": 5444763136,
-    "coupe_spatial_active_check": 5444766488,
-    "coupe_spatial_stale_source": 5444766494
+    "coupe_spatial_resolve_layers": 5444763857,
+    "coupe_spatial_next_machine": 5444763408,
+    "coupe_spatial_active_check": 5444766760,
+    "coupe_spatial_stale_source": 5444766766
   }
 }
