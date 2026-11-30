@@ -106,10 +106,12 @@ function Read-InstallState {
     Test-SupportData @($state.supportFiles)
     return $state
 }
-function Assert-KnownState([object]$State) {
-    if (!(@($spec.variants | Where-Object {
-        $_.inputSha256 -eq $State.inputSha256 -and $_.outputSha256 -eq $State.outputSha256
-    }).Count -eq 1)) {
+function Get-StateVariant([object]$State) {
+    $match = @($spec.variants | Where-Object {
+        $_.inputSha256 -eq $State.inputSha256 -and
+        $State.outputSha256 -in @($_.outputSha256, $_.previousOutputSha256)
+    })
+    if ($match.Count -ne 1) {
         throw 'This installation belongs to another release. Use its matching removal command first.'
     }
     foreach ($file in @($State.supportFiles)) {
@@ -117,6 +119,17 @@ function Assert-KnownState([object]$State) {
             throw 'The installed sound manifest belongs to a different campaign release.'
         }
     }
+    return $match[0]
+}
+function Update-InstallReceipt([object]$State, [object]$Variant) {
+    if ($State.outputSha256 -eq $Variant.outputSha256) { return }
+    $State.outputSha256 = $Variant.outputSha256
+    $temp = New-LocalTemp $support
+    try {
+        [IO.File]::WriteAllText($temp, ($State | ConvertTo-Json -Depth 5))
+        [IO.File]::Replace($temp, $receipt, [System.Management.Automation.Language.NullString]::Value)
+    }
+    finally { if ([IO.File]::Exists($temp)) { [IO.File]::Delete($temp) } }
 }
 function Test-OrRepairSupport([object[]]$Files) {
     foreach ($entry in $Files) {
@@ -167,9 +180,10 @@ try {
     $spec = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Campaign_Patch_Data.json')) | ConvertFrom-Json
     Test-SupportData @($spec.supportFiles)
     $state = $null
+    $stateVariant = $null
     if (Test-Path -LiteralPath $support) {
         $state = Read-InstallState
-        Assert-KnownState $state
+        $stateVariant = Get-StateVariant $state
     }
     if ($Action -eq 'Remove' -and !$state) { Write-Host 'The campaign coupe is already removed.'; return }
     $current = Get-PathHash $game
@@ -177,7 +191,7 @@ try {
     if ($Action -eq 'Remove') {
         Assert-GameClosed $game
         if (Test-Path -LiteralPath $backup) { Assert-Plain $backup }
-        if ($current -eq $state.outputSha256) {
+        if ($current -in @($stateVariant.outputSha256, $stateVariant.previousOutputSha256)) {
             if (![IO.File]::Exists($backup) -or (Get-PathHash $backup) -ne $state.inputSha256) {
                 throw 'The original executable backup is missing or modified. The game and installed support were preserved.'
             }
@@ -210,20 +224,26 @@ try {
         throw 'Select the Groundwork Simulator installation containing game.exe and assets.pak.'
     }
     if ($state) {
-        if ($current -ne $state.outputSha256 -and $current -ne $state.inputSha256) {
+        if ($current -notin @($state.inputSha256, $stateVariant.outputSha256, $stateVariant.previousOutputSha256)) {
             throw 'Steam or another mod changed game.exe. This installer will not replace that build. Use the release matching the installed game.'
         }
         Assert-Plain $backup
         if ((Get-PathHash $backup) -ne $state.inputSha256) { throw 'The original executable backup was modified.' }
         Test-OrRepairSupport @($state.supportFiles)
-        if ($current -eq $state.outputSha256) { Write-Host 'Campaign coupe already installed. Launch Groundwork normally in Steam.'; return }
-    }
-    $variants = @($spec.variants | Where-Object { $_.inputSha256 -eq $current })
-    if ($variants.Count -ne 1 -or $variants[0].kind -notin @('original','stock','menu-selector')) {
-        throw ('Unsupported game.exe. This campaign installer supports Groundwork ' + $spec.gameVersion + ' stock and its verified Menu Map Selector build. Choose your Steam installation. Other versions and executable mods were left alone.')
+        if ($current -eq $stateVariant.outputSha256) {
+            Update-InstallReceipt $state $stateVariant
+            Write-Host 'Orange Lambo already installed. Launch Groundwork normally in Steam.'
+            return
+        }
+        $variant = $stateVariant
+    } else {
+        $variants = @($spec.variants | Where-Object { $_.inputSha256 -eq $current })
+        if ($variants.Count -ne 1 -or $variants[0].kind -notin @('original','stock','menu-selector')) {
+            throw ('Unsupported game.exe. This campaign installer supports Groundwork ' + $spec.gameVersion + ' stock and its verified Menu Map Selector build. Choose your Steam installation. Other versions and executable mods were left alone.')
+        }
+        $variant = $variants[0]
     }
     Assert-GameClosed $game
-    $variant = $variants[0]
     if (!$state) {
         $stage = Join-Path $folder.FullName ('.orange-coupe-stage-' + [guid]::NewGuid().ToString('N'))
         [void][IO.Directory]::CreateDirectory($stage)
@@ -243,10 +263,11 @@ try {
     }
     else {
         $candidate = New-LocalTemp $support
-        Write-CampaignExecutable $game $candidate $spec $variant $PSScriptRoot
+        Write-CampaignExecutable $backup $candidate $spec $variant $PSScriptRoot
     }
     Set-VerifiedExecutable $candidate $variant.outputSha256 $current
-    Write-Host 'Campaign coupe installed. Open Groundwork normally from Steam and use Machine Dealer on your usual map.'
+    if ($state) { Update-InstallReceipt $state $variant }
+    Write-Host 'Orange Lambo installed. Open Groundwork normally from Steam and use Machine Dealer on your usual map.'
 }
 catch {
     [Console]::Error.WriteLine($_.Exception.Message)

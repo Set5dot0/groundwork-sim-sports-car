@@ -88,10 +88,10 @@ coupe_showroom_select:
     jmp coupe_showroom_select_continue
 
 .Lname:
-    .ascii "Orange Road Coupe"
+    .ascii "Orange Lambo"
 .Lname_end:
 .Lpreview:
-    .ascii "Orange Road Coupe - Preview Only"
+    .ascii "Orange Lambo - Preview Only"
 .Lpreview_end:
 
 .section .note.GNU-stack,"",@progbits

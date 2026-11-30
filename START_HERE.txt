@@ -1,4 +1,4 @@
-ORANGE ROAD COUPE
+ORANGE LAMBO
 Campaign edition for Groundwork Simulator 0.1.4.7, Windows x64
 Single-player mod
 
@@ -10,10 +10,14 @@ INSTALL ONCE
 3. Once setup succeeds, start Groundwork using Play in Steam. Open your
    regular single-player campaign or begin one on MAIN MAP v2.
 
+If you installed the previous campaign release, run this installer over
+that installation. It verifies the install record and the original game
+backup before applying the menu rename.
+
 BUY AND DRIVE
 
 In the pause menu, open Machine Dealer > Machines & Equipment. Find
-Orange Road Coupe with the orange thumbnail. It costs EUR 100,000 in
+Orange Lambo with the orange thumbnail. It costs EUR 100,000 in
 campaign funds. When you can afford it, leave a delivery bay clear and
 press Buy. The game delivers a new, owned coupe to an available bay.
 On MAIN MAP v2 the dealer uses the usual three delivery bays.

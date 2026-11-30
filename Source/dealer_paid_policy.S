@@ -118,7 +118,7 @@ coupe_paid_purchase_key:
 
 .section .rodata
 .Lcoupe_title:
-    .ascii "Orange Road Coupe"
+    .ascii "Orange Lambo"
 .Lcoupe_title_end:
 .Lcoupe_key:
     .ascii "orange-road-coupe-purchase"

@@ -24,6 +24,6 @@ DEALER_LABEL coupe_detail_header, coupe_detail_header_stock, coupe_detail_header
 DEALER_LABEL coupe_detail_label, coupe_detail_label_stock, coupe_detail_label_custom
 
 .Lname:
-    .ascii "Orange Road Coupe"
+    .ascii "Orange Lambo"
 .Lname_end:
 .section .note.GNU-stack,"",@progbits
