@@ -1,0 +1,28 @@
+{
+  "sources": [
+    "coupe_lights.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "coupe_vehicle_light_layout",
+      "address": 5443422022,
+      "original": "f20f10b528050000f3440f10ad30050000"
+    },
+    {
+      "symbol": "coupe_vehicle_light_cache_key",
+      "address": 5443420647,
+      "original": "e8c42b3400",
+      "transfer": "call"
+    },
+    {
+      "symbol": "coupe_vehicle_light_cache_key",
+      "address": 5443420894,
+      "original": "e8cd2a3400",
+      "transfer": "call"
+    }
+  ],
+  "symbols": {
+    "coupe_vehicle_light_layout_continue": 5443422039,
+    "coupe_vehicle_light_cache_key_native": 5446839728
+  }
+}

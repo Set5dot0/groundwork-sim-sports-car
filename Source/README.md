@@ -4,30 +4,28 @@ Groundwork Simulator 0.1.4.8 on Windows x64 gains a €100,000 dealer listing na
 
 ## Rebuild the native changes
 
-Use Python 3.12 with Pillow, GCC 14.2 and GNU binutils 2.44 on x86-64 Linux or WSL. From the extracted Source folder, provide the original game.exe from your 0.1.4.8 installation and a new output directory.
+Use Python 3.11 or newer, GCC 14.2 and GNU binutils 2.44 on x86-64 Linux or WSL. The campaign release uses the launcher’s shared dealer icons and Machine Transport modules. Use the composition source from Groundwork Mod Launcher v0.2.27 to reproduce its native patches. [Launcher composition source](https://github.com/Set5dot0/groundwork-mod-loader/tree/v0.2.27/Composition)
 
 ```sh
-python3 -B build.py \
-  --original "/path/to/stock/game.exe" \
-  --model ../Orange_Road_Coupe_PU44.glb \
-  --dealer-card ../Orange_Road_Coupe_Store_Card.png \
-  --work ./build
+python3 -B /path/to/launcher/Composition/build_profile_deltas.py \
+  --stock-exe "/path/to/stock/game.exe" \
+  --selector-exe "/path/to/selector/game.exe" \
+  --coupe "/path/to/extracted/coupe" \
+  --profile coupe --output ./profiles
 ```
 
-To also build the Menu Map Selector variant, add `--menu-selector "/path/to/selector/game.exe"` to the command. The builder checks each supplied executable against its known digest and assembles each variant directly against that input. Each variant contains three additional sections for the coupe. Assembling the stock version requires only the stock game, these two assets and the packaged source.
-
-The native manifest is written to `build/Coupe_Native_Data.json`. Each variant folder contains `game-coupe-campaign.exe` and a symbol list. The native manifest contains the verified replace-and-insert data for the installer. The installer uses `Campaign_Patch_Data.json` with additional hashes for the companion files.
+Supply the stock executable and the matching Menu Map Selector executable to reproduce both variants. Omit either input to build only the other variant. The builder checks the supplied executable and model hashes and records the reversible deltas in `profiles/coupe.json`. The installer uses these deltas in `Campaign_Patch_Data.json` alongside hashes for the bundled audio files and earlier campaign versions.
 
 | Input | Reconstructed campaign executable SHA-256 |
 | --- | --- |
-| Stock 0.1.4.8 | `5fd1342dcd380e8e9af86520c710de524695da1b1beeafe26c31c693f8a512b4` |
-| Menu Map Selector on 0.1.4.8 | `fc9fce5a95d8cc145fd4c3228df89741aa74846dbfe66711bd2c83a036b42218` |
+| Stock 0.1.4.8 | `3673858d152ce2aecd62a318596f15682bd0aebccd531b095ac62a6fabb06d00` |
+| Menu Map Selector on 0.1.4.8 | `982d382c00854d72b76f4e7f16e590b0a1109afba3ba8c2345ee9078d4e36642` |
 
 `coupe_showroom.c` contains the campaign purchase price and description. `coupe_delivery.c` creates an owned identity for each purchase. The geometry and suspension modules supply the four wheel contacts and suspension response. The audio modules suppress the coupe's pickup powertrain sounds and start the V10 helper when a local player drives the coupe. The helper's audio files and source are included with the campaign kit.
 
 `coupe_driver_seat.S` selects the native hidden state for the local coupe driver. `coupe_visuals.S` selects the coupe wheel meshes and omits the pickup hitch meshes. `coupe_suspension.S` sets the coupe-specific springs, damping, and compression limits. `coupe_road_powertrain.S` sets the forward acceleration and governor. The audio companion source is in `Audio/`.
 
-The dealer pending ID uses the same formatter as the delivered coupe.
+The dealer pending ID uses the same formatter as the delivered coupe. `coupe_lights.S` positions the native headlights and rear lights at the model’s lenses. The light renderer caches the coupe’s layout under its own identity.
 
 
 ## Reproduce the v0.1.8 model

@@ -241,7 +241,8 @@ try {
         throw 'Select the Groundwork Simulator installation containing game.exe and assets.pak.'
     }
     if ($state) {
-        if ($stateVariant.inputSha256 -notin @($spec.variants.inputSha256)) {
+        if ($stateVariant.kind -notin @('original','stock','menu-selector') -or
+            $stateVariant.inputSha256 -notin @($spec.variants.inputSha256)) {
             throw "Run Remove_Coupe.cmd from this ZIP to clear the previous game build, then run Install_Coupe.cmd again."
         }
         if ($current -notin @($state.inputSha256, $stateVariant.outputSha256, $stateVariant.previousOutputSha256)) {

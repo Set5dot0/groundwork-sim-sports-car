@@ -10,6 +10,7 @@
   "hire.json",
   "geometry.json",
   "visuals.json",
+  "lights.json",
   "driver_seat.json",
   "suspension.json",
   "road_powertrain.json",
