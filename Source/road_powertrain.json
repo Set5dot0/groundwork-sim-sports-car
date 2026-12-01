@@ -1,0 +1,49 @@
+{
+  "sources": ["coupe_road_powertrain.S"],
+  "hooks": [
+    {
+      "address": 5495232430,
+      "symbol": "coupe_powertrain_call",
+      "original": "e83da9ffff",
+      "transfer": "call"
+    },
+    {
+      "address": 5495211274,
+      "symbol": "coupe_powertrain_forward_speed",
+      "original": "440fbeb63d010000"
+    },
+    {
+      "address": 5495211529,
+      "symbol": "coupe_powertrain_forward_drive",
+      "original": "f3440f59f9"
+    },
+    {
+      "address": 5495246229,
+      "symbol": "coupe_powertrain_wheel_rate",
+      "original": "f30f1005afc09303f30f5fc4f30f100da7c09303f30f5dc8"
+    },
+    {
+      "address": 5495247064,
+      "symbol": "coupe_powertrain_linked_limit",
+      "original": "488d0d91bd9303"
+    },
+    {
+      "address": 5495257396,
+      "symbol": "coupe_powertrain_chassis_limit",
+      "original": "488d0da5959303"
+    }
+  ],
+  "symbols": {
+    "coupe_powertrain_chassis_resume": 5495257403,
+    "coupe_powertrain_drive_resume": 5495211534,
+    "coupe_powertrain_linked_resume": 5495247071,
+    "coupe_powertrain_native_engine": 5495210224,
+    "coupe_powertrain_speed_resume": 5495211282,
+    "coupe_powertrain_stock_chassis_limits": 5555261152,
+    "coupe_powertrain_stock_governor": 5555260260,
+    "coupe_powertrain_stock_linked_limits": 5555261040,
+    "coupe_powertrain_stock_wheel_rate_lower": 5555261004,
+    "coupe_powertrain_stock_wheel_rate_upper": 5555261008,
+    "coupe_powertrain_wheel_rate_resume": 5495246253
+  }
+}

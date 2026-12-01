@@ -182,11 +182,27 @@ try {
     Test-SupportData @($spec.supportFiles)
     $state = $null
     $stateVariant = $null
+    $orphanSupport = $false
     if (Test-Path -LiteralPath $support) {
-        $state = Read-InstallState
-        $stateVariant = Get-StateVariant $state
+        Assert-Plain $support
+        if (!(Test-Path -LiteralPath $support -PathType Container)) {
+            throw ('The Orange Lambo support path is occupied by a file: ' + $support)
+        }
+        if (Test-Path -LiteralPath $receipt) {
+            $state = Read-InstallState
+            $stateVariant = Get-StateVariant $state
+        } else {
+            $orphanSupport = $true
+        }
     }
-    if ($Action -eq 'Remove' -and !$state) { Write-Host 'The campaign coupe is already removed.'; return }
+    if ($Action -eq 'Remove' -and !$state) {
+        if ($orphanSupport) {
+            Write-Host 'No standalone campaign install is recorded. Existing Orange Lambo files were preserved.'
+        } else {
+            Write-Host 'The campaign coupe is already removed.'
+        }
+        return
+    }
     $current = Get-PathHash $game
 
     if ($Action -eq 'Remove') {
@@ -243,6 +259,9 @@ try {
     } else {
         $variants = @($spec.variants | Where-Object { $_.inputSha256 -eq $current })
         if ($variants.Count -ne 1 -or $variants[0].kind -notin @('original','stock','menu-selector')) {
+            if ($orphanSupport) {
+                throw ('The existing Orange Lambo folder was preserved. Restore Groundwork ' + $spec.gameVersion + ' before installing. If you used the Mod Launcher, click Play Vanilla, close the game, and retry.')
+            }
             throw ('Unsupported game.exe. This campaign installer supports Groundwork ' + $spec.gameVersion + ' stock and its verified Menu Map Selector build. Choose your Steam installation. Other versions and executable mods were left alone.')
         }
         $variant = $variants[0]
@@ -261,7 +280,33 @@ try {
         $candidate = New-LocalTemp $stage
         Write-CampaignExecutable $game $candidate $spec $variant $PSScriptRoot
         $candidateName = [IO.Path]::GetFileName($candidate)
-        [IO.Directory]::Move($stage, $support)
+        $priorSupport = $null
+        if ($orphanSupport) {
+            Assert-GameClosed $game
+            if ((Get-PathHash $game) -ne $current -or (Test-Path -LiteralPath $receipt)) {
+                throw 'The game or Orange Lambo installation changed while setup was working. Close the game and retry.'
+            }
+            Assert-Plain $support
+            $priorSupport = Join-Path $folder.FullName ('Orange_Road_Coupe.backup-' + [guid]::NewGuid().ToString('N'))
+            [IO.Directory]::Move($support, $priorSupport)
+        }
+        try {
+            [IO.Directory]::Move($stage, $support)
+        }
+        catch {
+            if ($priorSupport) {
+                if (!(Test-Path -LiteralPath $support)) {
+                    try {
+                        [IO.Directory]::Move($priorSupport, $support)
+                        $priorSupport = $null
+                    }
+                    catch { Write-Host ('Could not restore the previous Orange Lambo folder: ' + $_.Exception.Message) }
+                }
+                if ($priorSupport) { Write-Host ('Previous Orange Lambo folder is at ' + $priorSupport) }
+            }
+            throw
+        }
+        if ($priorSupport) { Write-Host ('Previous Orange Lambo folder backed up to ' + $priorSupport) }
         $candidate = Join-Path $support $candidateName
         $stage = $null
     }

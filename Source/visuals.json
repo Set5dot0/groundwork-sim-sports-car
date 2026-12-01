@@ -1,0 +1,30 @@
+{
+  "sources": [
+    "coupe_visuals.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "coupe_hitch_visuals",
+      "address": 5444106344,
+      "original": "4c8bbd48090000"
+    },
+    {
+      "symbol": "coupe_wheel_visual_centres",
+      "address": 5444108779,
+      "original": "31c9e9a1000000"
+    },
+    {
+      "symbol": "coupe_wheel_visual_mesh",
+      "address": 5444109090,
+      "original": "4889c7488b8d600a0000"
+    }
+  ],
+  "symbols": {
+    "coupe_hitch_visuals_stock": 5444106351,
+    "coupe_hitch_visuals_finish": 5444108505,
+    "coupe_wheel_visual_centres_finish": 5444108947,
+    "coupe_wheel_visual_mesh_stock": 5444109100,
+    "coupe_wheel_visual_mesh_finish": 5444109482,
+    "coupe_visuals_identity_rotation": 5528652912
+  }
+}

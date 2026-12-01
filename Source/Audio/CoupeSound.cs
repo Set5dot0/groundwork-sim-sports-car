@@ -60,12 +60,18 @@ namespace GroundworkCoupe
 
     internal sealed class WaveOutput : IDisposable
     {
-        const int FrameCount = 384;
+        const int FrameCount = 512;
+        const int BufferCount = 8;
+        const uint CallbackEvent = 0x00050000;
+        const int HeaderDone = 0x00000001;
         static readonly uint HeaderSize = (uint)Marshal.SizeOf(typeof(WaveHeader));
         static readonly int FlagsOffset = Marshal.OffsetOf(typeof(WaveHeader), "Flags").ToInt32();
+        readonly ManualResetEvent completed = new ManualResetEvent(false);
         readonly short[] stereo = new short[FrameCount * 2];
-        readonly Buffer[] queue = new Buffer[4];
+        readonly Buffer[] queue = new Buffer[BufferCount];
         IntPtr handle;
+        int next;
+        bool callbackHandleHeld, disposed;
 
         sealed class Buffer
         {
@@ -84,8 +90,10 @@ namespace GroundworkCoupe
             format.AverageBytesPerSecond = format.SamplesPerSecond * format.BlockAlign;
             try
             {
+                completed.SafeWaitHandle.DangerousAddRef(ref callbackHandleHeld);
                 Require(Native.waveOutOpen(out handle, uint.MaxValue, ref format,
-                                           IntPtr.Zero, IntPtr.Zero, 0), "open the playback device");
+                                           completed.SafeWaitHandle.DangerousGetHandle(),
+                                           IntPtr.Zero, CallbackEvent), "open the playback device");
                 for (int i = 0; i < queue.Length; ++i)
                 {
                     Buffer buffer = new Buffer();
@@ -108,16 +116,15 @@ namespace GroundworkCoupe
             }
         }
 
-        // Requeue ready buffers in queue order, including after app delays
-        // that leave more than one buffer complete at once.
-        int next;
-
         internal void Pump(Mixer mixer)
         {
+            // Reset before inspecting the queue so a completion racing this
+            // pass either appears in WHDR_DONE or signals the next wait.
+            completed.Reset();
             for (int i = 0; i < queue.Length; ++i)
             {
                 Buffer buffer = queue[next];
-                if (buffer.Written && (Marshal.ReadInt32(buffer.Header, FlagsOffset) & 1) == 0)
+                if (buffer.Written && (Marshal.ReadInt32(buffer.Header, FlagsOffset) & HeaderDone) == 0)
                     return;
                 mixer.Mix(stereo);
                 Marshal.Copy(stereo, 0, buffer.Samples, stereo.Length);
@@ -125,6 +132,11 @@ namespace GroundworkCoupe
                 buffer.Written = true;
                 next = (next + 1) % queue.Length;
             }
+        }
+
+        internal void WaitForCompletion()
+        {
+            completed.WaitOne(20);
         }
 
         static void Require(uint status, string action)
@@ -136,23 +148,31 @@ namespace GroundworkCoupe
 
         public void Dispose()
         {
-            if (handle == IntPtr.Zero)
+            if (disposed)
                 return;
-            Native.waveOutReset(handle);
-            foreach (Buffer buffer in queue)
+            disposed = true;
+            if (handle != IntPtr.Zero)
             {
-                if (buffer == null)
-                    continue;
-                // Retain any memory Windows still owns if the device failed.
-                if (buffer.Prepared && Native.waveOutUnprepareHeader(handle, buffer.Header, HeaderSize) != 0)
-                    continue;
-                if (buffer.Header != IntPtr.Zero)
-                    Marshal.FreeHGlobal(buffer.Header);
-                if (buffer.Samples != IntPtr.Zero)
-                    Marshal.FreeHGlobal(buffer.Samples);
+                Native.waveOutReset(handle);
+                foreach (Buffer buffer in queue)
+                {
+                    if (buffer == null)
+                        continue;
+                    // Retain any memory Windows still owns if the device failed.
+                    if (buffer.Prepared && Native.waveOutUnprepareHeader(handle, buffer.Header, HeaderSize) != 0)
+                        continue;
+                    if (buffer.Header != IntPtr.Zero)
+                        Marshal.FreeHGlobal(buffer.Header);
+                    if (buffer.Samples != IntPtr.Zero)
+                        Marshal.FreeHGlobal(buffer.Samples);
+                }
+                if (Native.waveOutClose(handle) != 0)
+                    return;
+                handle = IntPtr.Zero;
             }
-            Native.waveOutClose(handle);
-            handle = IntPtr.Zero;
+            if (callbackHandleHeld)
+                completed.SafeWaitHandle.DangerousRelease();
+            completed.Dispose();
         }
     }
 
@@ -183,10 +203,55 @@ namespace GroundworkCoupe
                    snapshot.Load >= 0 && snapshot.Load <= 1;
         }
 
-        internal bool IsPlayable(long now, long frequency, bool focused)
+        internal bool IsFresh(long now, long frequency)
         {
-            return focused && Occupied == 1 && Generation > 0 && Timestamp <= now &&
-                   now - Timestamp <= frequency * 35 / 100;
+            return Occupied == 1 && Generation > 0 && Timestamp <= now &&
+                   now - Timestamp <= frequency * 5 / 4;
+        }
+    }
+
+    internal sealed class PlaybackGate
+    {
+        readonly long frequency;
+        long lastFocused;
+        long unoccupiedSince;
+        bool soundedInSeat;
+
+        internal Snapshot Packet { get; private set; }
+
+        internal PlaybackGate(long ticksPerSecond)
+        {
+            frequency = ticksPerSecond;
+        }
+
+        internal bool Update(Snapshot latest, long now, bool focused, out bool starting)
+        {
+            if (focused)
+                lastFocused = now;
+
+            if (latest.Occupied == 1 && latest.Timestamp <= now)
+            {
+                Packet = latest;
+                unoccupiedSince = 0;
+            }
+            else if (latest.Occupied == 0 && latest.Timestamp > 0)
+            {
+                if (unoccupiedSince == 0)
+                    unoccupiedSince = now;
+                if (now - unoccupiedSince >= frequency / 10)
+                {
+                    Packet = latest;
+                    soundedInSeat = false;
+                }
+            }
+
+            bool recentFocus = focused || (lastFocused > 0 && now - lastFocused <= frequency / 8);
+            bool active = recentFocus && Packet.IsFresh(now, frequency);
+            // The publisher can reset its generation while the player remains
+            // seated. Re-arm the starter only after a confirmed seat exit.
+            starting = active && !soundedInSeat;
+            soundedInSeat |= starting;
+            return active;
         }
     }
 
@@ -306,6 +371,8 @@ namespace GroundworkCoupe
                 phase = sample.Length;
         }
 
+        internal bool IsPlaying { get { return phase < sample.Length; } }
+
         internal float Step(double pitch)
         {
             if (phase >= sample.Length)
@@ -320,38 +387,96 @@ namespace GroundworkCoupe
         }
     }
 
+    internal sealed class EngineVoice
+    {
+        const int TableSize = 2048;
+        // Each wave covers two crank revolutions and all ten firings. Order
+        // 10 is the firing frequency. The interleaved orders give the two
+        // exhaust banks different weights instead of making a pure tone.
+        static readonly int[] Orders = { 1, 5, 7, 10, 15, 20, 25, 30, 35, 40, 50, 60, 70, 80 };
+        static readonly double[] Angles = { 0.3, 0.6, -0.5, 0, -1.0, -0.5, 0.8, -1.0, 0.9, -1.6, -2.0, -2.2, -2.5, -2.8 };
+        static readonly float[] Coast = Table(new[] { 0.018, 0.111, 0.023, 0.241, 0.028, 0.097, 0.035, 0.060, 0.018, 0.021, 0.013, 0.011, 0.007, 0.004 });
+        static readonly float[] Power = Table(new[] { 0.007, 0.049, 0.031, 0.211, 0.049, 0.159, 0.061, 0.132, 0.055, 0.065, 0.048, 0.035, 0.028, 0.015 });
+
+        uint random = 0x62ada12d;
+        double phase, lowNoise, noise, firingLevel = 1, targetFiringLevel = 1;
+        int lastFiring;
+
+        static float[] Table(double[] weights)
+        {
+            float[] values = new float[TableSize + 1];
+            for (int i = 0; i < TableSize; ++i)
+            {
+                double angle = i * (2 * Math.PI / TableSize);
+                for (int order = 0; order < Orders.Length; ++order)
+                    values[i] += (float)(weights[order] * Math.Sin(Orders[order] * angle + Angles[order]));
+            }
+            values[TableSize] = values[0];
+            return values;
+        }
+
+        internal double Step(double rpm, double tone)
+        {
+            phase += rpm * (TableSize / (120.0 * Mixer.Rate));
+            if (phase >= TableSize)
+                phase -= TableSize;
+
+            int i = (int)phase;
+            double part = phase - i;
+            double coast = Coast[i] + part * (Coast[i + 1] - Coast[i]);
+            double power = Power[i] + part * (Power[i + 1] - Power[i]);
+
+            // Small variations in firing strength and filtered flow continue
+            // across buffers and changes in RPM, without a recorded loop seam.
+            random ^= random << 13;
+            random ^= random >> 17;
+            random ^= random << 5;
+            double white = (random >> 8) * (2.0 / 16777216) - 1;
+            int firing = i * 10 / TableSize;
+            if (lastFiring != firing)
+            {
+                lastFiring = firing;
+                targetFiringLevel = 1 + (0.045 + 0.018 * tone) * white;
+            }
+            firingLevel += 0.018 * (targetFiringLevel - firingLevel);
+            noise += (0.065 + 0.055 * tone) * (white - noise);
+            lowNoise += 0.009 * (noise - lowNoise);
+            return firingLevel * (coast + tone * (power - coast)) +
+                   (0.045 + 0.1 * tone) * (noise - lowNoise);
+        }
+    }
+
     internal sealed class Mixer
     {
         internal const int Rate = 44100;
         readonly double gain;
-        readonly Voice idle, medium, high, starter, shift, tire;
+        readonly EngineVoice engine = new EngineVoice();
+        readonly Voice starter, shift, tire;
         static readonly double[] Ratios = { 105, 75, 59, 48, 40, 35 };
-        uint generation;
+        static readonly double FadeIn = 1 - Math.Exp(-1.0 / (Rate * 0.025));
+        static readonly double FadeOut = 1 - Math.Exp(-1.0 / (Rate * 0.040));
         int gear;
         double throttle, throttleTarget, driveSpeed, driveTarget, starterTime, shiftTime, volume, wantedVolume;
+        double engineGain, engineTone, tireGain, tirePitch = 0.82;
         internal double Rpm { get; private set; }
         internal int Gear { get { return gear + 1; } }
 
         internal Mixer(string assets, double outputGain)
         {
             gain = Math.Max(0, Math.Min(1, outputGain));
-            idle = new Voice(assets, "engine_idle", true);
-            medium = new Voice(assets, "engine_mid", true);
-            high = new Voice(assets, "engine_high", true);
             starter = new Voice(assets, "engine_start", false);
             shift = new Voice(assets, "gear_shift", false);
             tire = new Voice(assets, "tire_roll", true);
             Rpm = 900;
         }
 
-        internal void Select(Snapshot packet, bool active)
+        internal void Select(Snapshot packet, bool active, bool starting)
         {
             wantedVolume = active ? gain : 0;
             if (!active)
                 return;
-            if (generation != packet.Generation)
+            if (starting)
             {
-                generation = packet.Generation;
                 Rpm = 900;
                 gear = 0;
                 starterTime = 0.60;
@@ -365,7 +490,8 @@ namespace GroundworkCoupe
 
         internal void Mix(short[] output)
         {
-            double seconds = output.Length / 2.0 / Rate;
+            int frames = output.Length / 2;
+            double seconds = frames / (double)Rate;
             driveSpeed += (driveTarget - driveSpeed) * Math.Min(1, seconds * 12);
             throttle += (throttleTarget - throttle) * Math.Min(1, seconds * 8);
             double speed = Math.Abs(driveSpeed);
@@ -373,7 +499,7 @@ namespace GroundworkCoupe
             double rpmFromSpeed = speed * (reversing ? 110 : Ratios[gear]);
             double shiftUp = 3900 + 4100 * throttle;
             bool shiftNow = false;
-            if (wantedVolume > 0 && shiftTime <= 0 && !reversing)
+            if (wantedVolume > 0 && shiftTime <= 0 && !shift.IsPlaying && !reversing)
             {
                 if (gear < Ratios.Length - 1 && rpmFromSpeed > shiftUp)
                 {
@@ -396,27 +522,37 @@ namespace GroundworkCoupe
             shiftTime = Math.Max(0, shiftTime - seconds);
             starterTime = Math.Max(0, starterTime - seconds);
             double desiredRpm = Math.Min(8500, Math.Max(900 + 1950 * throttle, rpmFromSpeed));
+            double pitchRpm = Rpm;
             Rpm += (desiredRpm - Rpm) * Math.Min(1, seconds * (shiftNow ? 15 : 8));
-            double mixMid = Math.Max(0, Math.Min(1, Math.Log(Rpm / 900) / Math.Log(3500.0 / 900)));
-            double mixHi = Math.Max(0, Math.Min(1, Math.Log(Rpm / 3500) / Math.Log(6800.0 / 3500)));
-            double idleWeight = Math.Cos(mixMid * Math.PI / 2);
-            double midWeight = Math.Sin(mixMid * Math.PI / 2) * Math.Cos(mixHi * Math.PI / 2);
-            double highWeight = Math.Sin(mixHi * Math.PI / 2);
-            double engineEnergy = (0.29 + throttle * 0.46) * (1 - Math.Min(0.72, starterTime));
+            double loadedTone = 0.78 * throttle + 0.22 * (Rpm - 900) / 7600;
+            double engineEnergy = (0.22 + throttle * 0.40) * (1 - Math.Min(0.72, starterTime));
             if (shiftTime > 0.19)
+            {
                 engineEnergy *= 0.71;
-            double tireMix = Math.Min(0.16, speed * 0.003);
+                loadedTone *= 0.72;
+            }
+
+            // Move playback controls gradually across the buffer. Applying a
+            // new shift gain or blending weight at its start creates a click.
+            double rpmStep = (Rpm - pitchRpm) / frames;
+            double engineGainStep = (engineEnergy - engineGain) / frames;
+            double engineToneStep = (loadedTone - engineTone) / frames;
+            double tireGainStep = (Math.Min(0.16, speed * 0.003) - tireGain) / frames;
+            double tirePitchStep = (0.82 + Math.Min(0.82, speed * 0.01) - tirePitch) / frames;
+            double fade = wantedVolume == 0 ? FadeOut : FadeIn;
             for (int i = 0; i < output.Length; i += 2)
             {
-                volume += (wantedVolume - volume) * (wantedVolume == 0 ? 0.008 : 0.0018);
+                volume += (wantedVolume - volume) * fade;
                 if (wantedVolume == 0 && volume < 0.000025)
                     volume = 0;
-                double waves = idleWeight * idle.Step(Rpm / 900) +
-                               midWeight * medium.Step(Rpm / 3500) +
-                               highWeight * high.Step(Rpm / 6800);
-                double sound = volume * (waves * engineEnergy + starter.Step(1) * 0.59 +
+                pitchRpm += rpmStep;
+                engineGain += engineGainStep;
+                engineTone += engineToneStep;
+                tireGain += tireGainStep;
+                tirePitch += tirePitchStep;
+                double sound = volume * (engineGain * engine.Step(pitchRpm, engineTone) + starter.Step(1) * 0.59 +
                                          shift.Step(1) * 0.36 +
-                                         tire.Step(0.82 + Math.Min(0.82, speed * 0.01)) * tireMix);
+                                         tire.Step(tirePitch) * tireGain);
                 short value = (short)Math.Round(Math.Max(-1, Math.Min(1, sound)) * 32767);
                 output[i] = value;
                 output[i + 1] = value;
@@ -439,9 +575,10 @@ namespace GroundworkCoupe
                 using (StreamWriter trace = String.IsNullOrEmpty(traceFile) ? null : new StreamWriter(traceFile, false))
                 {
                     WaveOutput audio = null;
+                    PlaybackGate playback = new PlaybackGate(Stopwatch.Frequency);
                     Snapshot latest = new Snapshot();
                     bool? previousActive = null;
-                    long lastTrace = 0;
+                    long lastTrace = 0, retryAudioAt = 0;
                     try
                     {
                         if (trace != null)
@@ -455,12 +592,28 @@ namespace GroundworkCoupe
                             Snapshot packet;
                             if (reader.Read(now, out packet))
                                 latest = packet;
-                            bool active = latest.IsPlayable(now, Stopwatch.Frequency, focused);
-                            mixer.Select(latest, active);
-                            if (active && audio == null)
-                                audio = new WaveOutput();
-                            if (audio != null)
-                                audio.Pump(mixer);
+                            // A packet published during Read can be newer than
+                            // the pre-read clock value, even though it is valid.
+                            now = Stopwatch.GetTimestamp();
+                            bool starting;
+                            bool active = playback.Update(latest, now, focused, out starting);
+                            mixer.Select(playback.Packet, active, starting);
+                            if (audio != null || (active && now >= retryAudioAt))
+                            {
+                                try
+                                {
+                                    if (audio == null)
+                                        audio = new WaveOutput();
+                                    audio.Pump(mixer);
+                                }
+                                catch (InvalidOperationException)
+                                {
+                                    if (audio != null)
+                                        audio.Dispose();
+                                    audio = null;
+                                    retryAudioAt = now + Stopwatch.Frequency;
+                                }
+                            }
                             if (trace != null && (active != previousActive || now - lastTrace > Stopwatch.Frequency / 4))
                             {
                                 trace.WriteLine(String.Format(CultureInfo.InvariantCulture,
@@ -471,7 +624,10 @@ namespace GroundworkCoupe
                                 lastTrace = now;
                             }
                             previousActive = active;
-                            Thread.Sleep(5);
+                            if (audio == null)
+                                Thread.Sleep(15);
+                            else
+                                audio.WaitForCompletion();
                         }
                     }
                     finally

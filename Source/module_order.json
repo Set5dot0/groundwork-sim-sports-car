@@ -9,9 +9,13 @@
   "details.json",
   "hire.json",
   "geometry.json",
+  "visuals.json",
+  "driver_seat.json",
   "suspension.json",
+  "road_powertrain.json",
   "cockpit_engine.json",
   "spatial_engine.json",
   "powertrain_events.json",
-  "autoaudio.json"
+  "autoaudio.json",
+  "dealer_pending_vehicle.json"
 ]

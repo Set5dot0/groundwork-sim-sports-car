@@ -1,0 +1,14 @@
+{
+  "sources": ["coupe_driver_seat.S"],
+  "hooks": [
+    {
+      "symbol": "coupe_driver_visibility",
+      "address": 5442864618,
+      "original": "4883bdd00a000000"
+    }
+  ],
+  "symbols": {
+    "coupe_driver_visibility_resume": 5442864626,
+    "coupe_driver_visibility_hide": 5442864628
+  }
+}
