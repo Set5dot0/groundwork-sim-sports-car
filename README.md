@@ -6,14 +6,14 @@ Buy a badge-free orange V10 coupe in the normal single-player campaign. It has f
 
 ## Campaign edition
 
-[Download the Windows installer ZIP](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.10)
+[Download the v0.1.13 Windows installer ZIP](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/download/v0.1.13/Orange_Lambo_Campaign_v0.1.13.zip) · [Release notes](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.13)
 
 1. Close Groundwork Simulator and extract the ZIP.
 2. Run **Install_Coupe.cmd** and select `game.exe` in the game's Steam installation. Open **Manage → Browse local files** in Steam to find it.
 3. Click **Play** in Steam and load your normal single-player campaign.
-4. With **€100,000** and an open delivery bay, buy **Orange Lambo** under **Machine Dealer → Machines & Equipment**.
+4. With **€1,000,000** and an open delivery bay, buy **Orange Lambo** under **Machine Dealer → Machines & Equipment**.
 
-The v0.1.10 campaign installer supports the **Windows x64 edition of Groundwork Simulator 0.1.4.8**, including its matching Menu Map Selector build. Run the new installer to update a v0.1.9 standalone installation. To update v0.1.8 or v0.1.8-r1, run `Remove_Coupe.cmd` from this ZIP first. For earlier standalone editions, use the matching removal command. A launcher-managed installation should be restored using **Play Vanilla** before installing this test build. Use **Remove_Coupe.cmd** from the same extracted ZIP to restore the supported original executable. Steam updates can replace the modded executable.
+The v0.1.13 campaign installer supports the **Windows x64 edition of Groundwork Simulator 0.1.4.8**, including its matching Menu Map Selector build. Run the new installer to update a v0.1.12 standalone installation. To update v0.1.8, v0.1.8-r1, v0.1.9, v0.1.10, or v0.1.11, run `Remove_Coupe.cmd` from this ZIP first. For earlier standalone editions, use the matching removal command. A launcher-managed installation should be restored using **Play Vanilla** before installing this test build. Use **Remove_Coupe.cmd** from the same extracted ZIP to restore the supported original executable. When the current Mod Launcher manages the car, the remover clears the standalone install record and keeps the launcher’s active audio. Steam updates can replace the modded executable.
 
 ## Proving Ground edition
 
@@ -23,9 +23,9 @@ The test edition creates a separate game copy. It includes a preplaced coupe, a 
 
 ## Source and verification
 
-The [Source folder](Source/) contains the native build code, vehicle registration, dealer integration, collision, suspension and the V10 companion source. The checkout also contains the rigged model, dealer image, audio samples and Windows installer scripts. Packaged campaign builds are listed under [Releases](https://github.com/Set5dot0/groundwork-sim-sports-car/releases).
+The campaign release ZIP includes the matching native source, rigged model, dealer image, audio samples and Windows installer scripts. The [repository source](Source/) and [earlier releases](https://github.com/Set5dot0/groundwork-sim-sports-car/releases) are also available.
 
-The coupe uses opaque grille and intake materials, hides the local seated worker model and the pickup hitch, and uses fitted wheel meshes on its native rotating pivots. Firmer springs, more damping and earlier bump-stop support reduce bounce while retaining the existing wheel travel limits. The windshield and side windows have a stronger smoke tint. Both seats sit 75 mm lower in the cabin. The running lights line up with the model's lamp housings. The service brakes apply one-third more torque and allow more longitudinal tire grip while braking, targeting about 25% less stopping time from the same speed. The forward speed limit is 120 km/h (about 75 mph). The V10 companion synthesizes a continuous engine tone that responds to throttle and speed. The Machine Dealer now closes each purchase using the delivered coupe's ID. Offline checks verified patch reconstruction and removal for both supported game builds. In-game braking measurements are pending.
+The coupe uses opaque grille and intake materials, hides the local seated worker model and the pickup hitch, and uses fitted wheel meshes on its native rotating pivots. Firmer springs, more damping and earlier bump-stop support reduce bounce while retaining the existing wheel travel limits. The windshield and side windows have a stronger smoke tint. Both seats sit 75 mm lower in the cabin. The native lights line up with the model's lamp housings and follow the game's light controls. The calipers are fixed to the chassis so they stay in place as the wheels spin. The service brakes apply one-third more torque and allow more longitudinal tire grip while braking, targeting about 25% less stopping time from the same speed. The forward speed limit is 120 km/h (about 75 mph). The V10 companion synthesizes a continuous engine tone that responds to throttle and speed. The game retries launching the audio helper while you are seated. The dealer lists the simulation’s 1,950 kg empty weight. The Machine Dealer now closes each purchase using the delivered coupe's ID. Offline checks verified patch reconstruction and removal for both supported game builds. In-game braking measurements are pending.
 
 Machine Transport uses the coupe's own name and model. [Machine Transport source](https://github.com/Set5dot0/groundwork-mod-loader/tree/v0.2.22/Composition/Transport).
 
