@@ -6,7 +6,7 @@ Buy a badge-free orange V10 coupe in the normal single-player campaign. It has f
 
 ## Campaign edition
 
-[Download the Windows installer ZIP](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.8)
+[Download the Windows installer ZIP](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.8-r1)
 
 1. Close Groundwork Simulator and extract the ZIP.
 2. Run **Install_Coupe.cmd** and select `game.exe` in the game's Steam installation. Open **Manage → Browse local files** in Steam to find it.
@@ -32,3 +32,7 @@ Machine Transport uses the coupe's own name and model. [Machine Transport source
 ## Model credits
 
 The exterior is adapted from **Lamborghini Gallardo 2010** by **Artem Pismarev (Artem P)** under **CC BY 4.0**. Modifications include removing badges, refining the bodywork, repainting, rescaling, cockpit and engine bay work, wheel changes, rigging and vertex color baking. The V10 audio was synthesized for this mod. [Original model](https://sketchfab.com/3d-models/lamborghini-gallardo-2010-ff0eb2242d0e42eb8b7034b4db639e56) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Credits](CREDITS.txt)
+
+## Asset use
+
+You may install and play using SetAName’s original mod assets. Get written permission before reuploading or reusing them. Third-party material follows its existing licenses. [Asset license](ASSET_LICENSE.txt)
