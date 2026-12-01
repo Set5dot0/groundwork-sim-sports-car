@@ -61,6 +61,62 @@ coupe_powertrain_forward_drive:
     popfq
     jmp coupe_powertrain_drive_resume
 
+# The smoothed service request includes both main brake and brake/reverse.
+# Leave parking and the separate auxiliary brake on their native settings.
+.macro service_braking state, fallback, saved
+    cmp byte ptr [rsp + 0xcc0 + \saved], 1
+    jne \fallback
+    cmp byte ptr [\state + 0x140], 0
+    jne \fallback
+    cmp byte ptr [rsp + 0x970 + 0x85 + \saved], 0
+    jne \fallback
+    cmp dword ptr [\state + 0x54], 0
+    jle \fallback
+    cmp dword ptr [\state + 0x54], 0x7f800000
+    jae \fallback
+.endm
+
+# Scale the native smoothed service-brake demand before the wheel solver.
+.global coupe_powertrain_service_brake
+coupe_powertrain_service_brake:
+    pushfq
+    service_braking rbx, .Lservice_brake_stock, 8
+    mulss xmm0, dword ptr [rip + .Lservice_brake_torque]
+    jmp .Lservice_brake_done
+.Lservice_brake_stock:
+    mulss xmm0, dword ptr [rip + coupe_powertrain_stock_service_brake_torque]
+.Lservice_brake_done:
+    popfq
+    jmp coupe_powertrain_service_brake_resume
+
+# Supply matching grip headroom when slip opposes the local travel direction.
+# Apply it to the longitudinal lane only, before the native friction ellipse.
+.global coupe_powertrain_service_brake_grip
+coupe_powertrain_service_brake_grip:
+    pushfq
+    push rax
+    mov rax, qword ptr [rsp + 0x108 + 16]
+    service_braking rax, .Lservice_brake_grip_done, 16
+    movaps xmm3, xmm9
+    subss xmm3, xmm7
+    mulss xmm3, xmm7
+    xorps xmm1, xmm1
+    ucomiss xmm1, xmm3
+    jbe .Lservice_brake_grip_done
+    movss xmm3, dword ptr [rax + 0x54]
+    minss xmm3, dword ptr [rip + .Lone]
+    mulss xmm3, dword ptr [rip + .Lbrake_grip_headroom]
+    addss xmm3, dword ptr [rip + .Lone]
+    shufps xmm4, xmm4, 0xe1
+    mulss xmm4, xmm3
+    shufps xmm4, xmm4, 0xe1
+.Lservice_brake_grip_done:
+    pop rax
+    popfq
+    movshdup xmm3, xmm4
+    movaps xmm1, xmm3
+    jmp coupe_powertrain_service_brake_grip_resume
+
 # The independent wheel solver clamps angular velocity before storing it.
 # Give the coupe's 0.330 m front and 0.335 m rear tires room to reach road
 # speed without saturating their normal and reverse rotation bounds.
@@ -127,6 +183,9 @@ coupe_powertrain_chassis_limit:
 .Ldrive_rise_slope: .float 0.25
 .Lhigh_speed_drive_gain: .float 2.3
 .Lgovernor_taper_slope: .float 1.1
+# Stock torque is 2025. Four-thirds targets three-quarters of stopping time.
+.Lservice_brake_torque: .float 2700.0
+.Lbrake_grip_headroom: .float 0.3333333333
 .Lwheel_rate_lower: .float -120.0
 .Lwheel_rate_upper: .float 120.0
 .Llinked_tread_limit: .float 38.8888888889

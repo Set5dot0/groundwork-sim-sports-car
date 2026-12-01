@@ -1,5 +1,5 @@
 ORANGE LAMBO
-Campaign edition v0.1.9 for Groundwork Simulator 0.1.4.8, Windows x64
+Campaign edition v0.1.10 for Groundwork Simulator 0.1.4.8, Windows x64
 Single-player mod
 
 INSTALL ONCE
@@ -10,8 +10,9 @@ INSTALL ONCE
 3. Once setup succeeds, start Groundwork using Play in Steam. Open your
    regular single-player campaign or begin one on MAIN MAP v2.
 
-Run the new installer to update an existing v0.1.8-r1 standalone install.
-For an older standalone edition, run its Remove_Coupe.cmd first.
+Run the new installer to update an existing v0.1.9 standalone install.
+To update v0.1.8 or v0.1.8-r1, run Remove_Coupe.cmd from this ZIP first.
+For earlier standalone editions, use the matching removal command.
 If using the Mod Launcher, close the game and use Play Vanilla once, then
 close the game again and run this standalone installer.
 If a leftover Orange_Road_Coupe folder has no standalone install record,
@@ -29,8 +30,11 @@ The coupe uses opaque grille and intake panels and hides the driver model
 while seated. Firmer springs, more damping, and earlier bump-stop support
 reduce bounce over uneven ground. The windshield and side windows have
 a stronger smoke tint. Both seats sit 75 mm lower in the cabin. The running
-lights line up with the lamp housings. The forward speed limit is 120 km/h (about 75 mph). Entering the car starts the V10 companion. A
-Windows gameplay check is still pending.
+lights line up with the lamp housings. The service brakes apply one-third
+more torque and allow more longitudinal tire grip while braking. This
+targets about 25% less stopping time from the same speed.
+The forward speed limit is 120 km/h (about 75 mph). Entering the car starts
+the V10 companion. A Windows gameplay check is still pending.
 The included sound app follows the game process and closes when you quit.
 The usual PU-44 controls still apply. Some fleet or HUD labels may say
 PU-44. For another coupe, make another dealer purchase.

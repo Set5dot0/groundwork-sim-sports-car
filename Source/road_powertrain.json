@@ -18,6 +18,16 @@
       "original": "f3440f59f9"
     },
     {
+      "address": 5495242639,
+      "symbol": "coupe_powertrain_service_brake",
+      "original": "f30f590579ce9303"
+    },
+    {
+      "address": 5495245064,
+      "symbol": "coupe_powertrain_service_brake_grip",
+      "original": "f30f16dc0f28cb"
+    },
+    {
       "address": 5495246229,
       "symbol": "coupe_powertrain_wheel_rate",
       "original": "f30f1005afc09303f30f5fc4f30f100da7c09303f30f5dc8"
@@ -38,10 +48,13 @@
     "coupe_powertrain_drive_resume": 5495211534,
     "coupe_powertrain_linked_resume": 5495247071,
     "coupe_powertrain_native_engine": 5495210224,
+    "coupe_powertrain_service_brake_grip_resume": 5495245071,
+    "coupe_powertrain_service_brake_resume": 5495242647,
     "coupe_powertrain_speed_resume": 5495211282,
     "coupe_powertrain_stock_chassis_limits": 5555261152,
     "coupe_powertrain_stock_governor": 5555260260,
     "coupe_powertrain_stock_linked_limits": 5555261040,
+    "coupe_powertrain_stock_service_brake_torque": 5555260944,
     "coupe_powertrain_stock_wheel_rate_lower": 5555261004,
     "coupe_powertrain_stock_wheel_rate_upper": 5555261008,
     "coupe_powertrain_wheel_rate_resume": 5495246253
