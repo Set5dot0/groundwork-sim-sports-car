@@ -50,10 +50,10 @@ PRIVATE const StoreRow *WIN coupe_showroom_descriptor(void)
             coupe_showroom_row.class_name_length = sizeof category - 1;
             coupe_showroom_row.description = paid ? purchase : preview;
             coupe_showroom_row.description_length = paid ? sizeof purchase - 1 : sizeof preview - 1;
-            coupe_showroom_row.price = paid ? 100000 : 0;
+            coupe_showroom_row.price = paid ? 1000000 : 0;
             coupe_showroom_row.power_kw = 412;
             coupe_showroom_row.fuel_lph = 0;
-            coupe_showroom_row.mass_kg = 1410;
+            coupe_showroom_row.mass_kg = 1950;
             coupe_showroom_row.group = 0;
             coupe_showroom_row.subtype = 2;
             coupe_showroom_row.options = 0;

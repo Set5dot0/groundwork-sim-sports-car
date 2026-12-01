@@ -1,10 +1,10 @@
 # Orange Lambo campaign edition
 
-Groundwork Simulator 0.1.4.8 on Windows x64 gains a €100,000 dealer listing named Orange Lambo. The shop uses its standard funds and delivery checks. Both game builds retain their own menus. This package contains the coupe model, store artwork, V10 sounds, and source for the native changes.
+Groundwork Simulator 0.1.4.8 on Windows x64 gains a €1,000,000 dealer listing named Orange Lambo. The shop uses its standard funds and delivery checks. Both game builds retain their own menus. This package contains the coupe model, store artwork, V10 sounds, and source for the native changes.
 
 ## Rebuild the native changes
 
-Use Python 3.11 or newer, GCC 14.2 and GNU binutils 2.44 on x86-64 Linux or WSL. The campaign release uses the launcher’s shared dealer icons and Machine Transport modules. Use the composition source from Groundwork Mod Launcher v0.2.29 to reproduce its native patches. [Launcher composition source](https://github.com/Set5dot0/groundwork-mod-loader/tree/v0.2.29/Composition)
+Use Python 3.11 or newer, GCC 14.2 and GNU binutils 2.44 on x86-64 Linux or WSL. The campaign release uses the launcher’s shared dealer icons and Machine Transport modules. Use the composition source included with Groundwork Mod Launcher v0.2.32 to reproduce its native patches.
 
 ```sh
 python3 -B /path/to/launcher/Composition/build_profile_deltas.py \
@@ -18,10 +18,10 @@ Supply the stock executable and the matching Menu Map Selector executable to rep
 
 | Input | Reconstructed campaign executable SHA-256 |
 | --- | --- |
-| Stock 0.1.4.8 | `19a1f01e041e7b8cc31ff2102f4fd8ef3e7812fd5c97b6b53ca18aa040c52baf` |
-| Menu Map Selector on 0.1.4.8 | `12398efdee82685c5067203fe2bd1ec0302fb0e41b46fba06df0822c5a27b30c` |
+| Stock 0.1.4.8 | `28ff849b9caeab215f397cc166f2b18e883a7046730f38cd52a1097a9a5d1be4` |
+| Menu Map Selector on 0.1.4.8 | `ee00d68904fa3cd56cd2c61bed326f4cab7526967a8b797555ac5b0f804ccf2a` |
 
-`coupe_showroom.c` contains the campaign purchase price and description. `coupe_delivery.c` creates an owned identity for each purchase. The geometry and suspension modules supply the four wheel contacts and suspension response. The audio modules suppress the coupe's pickup powertrain sounds and start the V10 helper when a local player drives the coupe. The helper's audio files and source are included with the campaign kit.
+`coupe_showroom.c` contains the campaign purchase price and description. `coupe_delivery.c` creates an owned identity for each purchase. The geometry and suspension modules supply the four wheel contacts and suspension response. The audio modules suppress the coupe's pickup powertrain sounds and start the V10 helper when a local player drives the coupe. The game retries launching the helper if it fails to start or exits while the driver remains seated. The helper's audio files and source are included with the campaign kit.
 
 `coupe_driver_seat.S` selects the native hidden state for the local coupe driver. `coupe_visuals.S` selects the coupe wheel meshes and omits the pickup hitch meshes. `coupe_suspension.S` sets the coupe-specific springs, damping, and compression limits. `coupe_road_powertrain.S` sets the forward acceleration, governor, service-brake torque, and longitudinal braking grip. The audio companion source is in `Audio/`.
 
@@ -40,3 +40,14 @@ python3 Source/strong_cabin_tint.py /tmp/coupe-lowered.glb /tmp/coupe-v0.1.8.glb
 ```
 
 Use the resulting GLB as `--model` when rebuilding the native manifest.
+
+## Reproduce the v0.1.12 model changes
+
+From the extracted ZIP root, use the v0.1.11 model as input.
+
+```sh
+python3 Source/fix_lamps_calipers.py /path/to/v0.1.11/Orange_Road_Coupe_PU44.glb /tmp/coupe-v0.1.12.glb
+```
+
+This removes the always-on lamp emission and moves the four calipers from
+the spinning wheels to the chassis at their authored neutral positions.

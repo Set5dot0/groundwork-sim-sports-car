@@ -6,7 +6,7 @@ Buy a badge-free orange V10 coupe in the normal single-player campaign. It has f
 
 ## Campaign edition
 
-[Download the v0.1.13 Windows installer ZIP](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/download/v0.1.13/Orange_Lambo_Campaign_v0.1.13.zip) · [Release notes](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.13)
+[Download the v0.1.13 Windows installer ZIP](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/download/v0.1.13-r1/Orange_Lambo_Campaign_v0.1.13.zip) · [Release notes](https://github.com/Set5dot0/groundwork-sim-sports-car/releases/tag/v0.1.13-r1)
 
 1. Close Groundwork Simulator and extract the ZIP.
 2. Run **Install_Coupe.cmd** and select `game.exe` in the game's Steam installation. Open **Manage → Browse local files** in Steam to find it.
@@ -23,7 +23,7 @@ The test edition creates a separate game copy. It includes a preplaced coupe, a 
 
 ## Source and verification
 
-The campaign release ZIP includes the matching native source, rigged model, dealer image, audio samples and Windows installer scripts. The [repository source](Source/) and [earlier releases](https://github.com/Set5dot0/groundwork-sim-sports-car/releases) are also available.
+The v0.1.13-r1 GitHub tag and the named Windows ZIP include the matching v0.1.13 [source](Source/), rigged model, dealer image, audio samples and installer scripts. Earlier builds are available under [Releases](https://github.com/Set5dot0/groundwork-sim-sports-car/releases).
 
 The coupe uses opaque grille and intake materials, hides the local seated worker model and the pickup hitch, and uses fitted wheel meshes on its native rotating pivots. Firmer springs, more damping and earlier bump-stop support reduce bounce while retaining the existing wheel travel limits. The windshield and side windows have a stronger smoke tint. Both seats sit 75 mm lower in the cabin. The native lights line up with the model's lamp housings and follow the game's light controls. The calipers are fixed to the chassis so they stay in place as the wheels spin. The service brakes apply one-third more torque and allow more longitudinal tire grip while braking, targeting about 25% less stopping time from the same speed. The forward speed limit is 120 km/h (about 75 mph). The V10 companion synthesizes a continuous engine tone that responds to throttle and speed. The game retries launching the audio helper while you are seated. The dealer lists the simulation’s 1,950 kg empty weight. The Machine Dealer now closes each purchase using the delivered coupe's ID. Offline checks verified patch reconstruction and removal for both supported game builds. In-game braking measurements are pending.
 

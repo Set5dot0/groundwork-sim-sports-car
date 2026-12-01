@@ -150,6 +150,20 @@ function Test-OrRepairSupport([object[]]$Files) {
         }
     }
 }
+function Test-LauncherCoupe([string]$LauncherFolder, [string]$GameHash) {
+    $ownership = Join-Path $LauncherFolder 'ownership.json'
+    if (!(Test-Path -LiteralPath $ownership)) { return $false }
+    Assert-Plain $ownership
+    try {
+        $entry = [IO.File]::ReadAllText($ownership) | ConvertFrom-Json
+        if ($entry.version -ne 1 -or $entry.gameSha256 -cnotmatch '^[a-f0-9]{64}$' -or
+            $entry.usesCoupe -isnot [bool]) {
+            throw 'Invalid launcher ownership record.'
+        }
+        return $entry.usesCoupe -and $entry.gameSha256 -ceq $GameHash
+    }
+    catch { throw 'The Mod Launcher install record could not be verified. Existing files were preserved.' }
+}
 function Remove-EmptyFolder([string]$Path) {
     if ([IO.Directory]::Exists($Path)) {
         Assert-Plain $Path
@@ -160,6 +174,7 @@ function Remove-EmptyFolder([string]$Path) {
 }
 
 $mutex = $null
+$launcherLock = $null
 $held = $false
 $stage = $null
 $candidate = $null
@@ -178,6 +193,16 @@ try {
     $mutex = New-Object Threading.Mutex($false, $mutexName)
     try { $held = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $held = $true }
     if (!$held) { throw 'Another coupe installation or removal is already running for this game.' }
+    $launcherFolder = Join-Path $folder.FullName '.groundwork-mod-launcher'
+    [void][IO.Directory]::CreateDirectory($launcherFolder)
+    Assert-Plain $launcherFolder
+    $launcherLockPath = Join-Path $launcherFolder 'lock'
+    if (Test-Path -LiteralPath $launcherLockPath) { Assert-Plain $launcherLockPath }
+    try { $launcherLock = [IO.File]::Open($launcherLockPath, 'OpenOrCreate', 'ReadWrite', 'None') }
+    catch { throw ('Could not lock the game folder for installation: ' + $_.Exception.Message) }
+    if (Test-Path -LiteralPath (Join-Path $launcherFolder 'pending')) {
+        throw 'Finish recovery in the Mod Launcher before using the standalone installer.'
+    }
     $spec = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Campaign_Patch_Data.json')) | ConvertFrom-Json
     Test-SupportData @($spec.supportFiles)
     $state = $null
@@ -204,25 +229,28 @@ try {
         return
     }
     $current = Get-PathHash $game
+    $launcherUsesCoupe = Test-LauncherCoupe $launcherFolder $current
 
     if ($Action -eq 'Remove') {
         Assert-GameClosed $game
         if (Test-Path -LiteralPath $backup) { Assert-Plain $backup }
-        if ($current -in @($stateVariant.outputSha256, $stateVariant.previousOutputSha256)) {
-            if (![IO.File]::Exists($backup) -or (Get-PathHash $backup) -ne $state.inputSha256) {
-                throw 'The original executable backup is missing or modified. The game and installed support were preserved.'
+        if (!$launcherUsesCoupe) {
+            if ($current -in @($stateVariant.outputSha256, $stateVariant.previousOutputSha256)) {
+                if (![IO.File]::Exists($backup) -or (Get-PathHash $backup) -ne $state.inputSha256) {
+                    throw 'The original executable backup is missing or modified. The game and installed support were preserved.'
+                }
+                $candidate = New-LocalTemp $support
+                Copy-Verified $backup $candidate $state.inputSha256
+                Set-VerifiedExecutable $candidate $state.inputSha256 $current
+            } elseif ($current -ne $state.inputSha256 -and $current -notin @($spec.variants.inputSha256)) {
+                throw 'Another mod or game build is active. The standalone install and its sound files were preserved. Restore a supported game executable before removing.'
             }
-            $candidate = New-LocalTemp $support
-            Copy-Verified $backup $candidate $state.inputSha256
-            Set-VerifiedExecutable $candidate $state.inputSha256 $current
-        } elseif ($current -ne $state.inputSha256) {
-            Write-Host 'Steam or another mod changed game.exe. Keeping the executable that is there now.'
-        }
-        foreach ($entry in @($state.supportFiles)) {
-            $target = Get-SupportPath $support $entry.file
-            if ([IO.File]::Exists($target)) {
-                if ((Get-PathHash $target) -eq $entry.sha256) { [IO.File]::Delete($target) }
-                else { Write-Host ('Keeping changed file: ' + $target) }
+            foreach ($entry in @($state.supportFiles)) {
+                $target = Get-SupportPath $support $entry.file
+                if ([IO.File]::Exists($target)) {
+                    if ((Get-PathHash $target) -eq $entry.sha256) { [IO.File]::Delete($target) }
+                    else { Write-Host ('Keeping changed file: ' + $target) }
+                }
             }
         }
         if ([IO.File]::Exists($backup)) {
@@ -230,13 +258,20 @@ try {
             else { Write-Host ('Keeping changed backup: ' + $backup) }
         }
         [IO.File]::Delete($receipt)
-        Remove-EmptyFolder (Join-Path $support 'Sound/Audio')
-        Remove-EmptyFolder (Join-Path $support 'Sound')
-        Remove-EmptyFolder $support
-        Write-Host 'Campaign coupe removed. Your save files were left in place.'
+        if ($launcherUsesCoupe) {
+            Write-Host 'Standalone install removed. The Mod Launcher still manages Orange Lambo and its sound files.'
+        } else {
+            Remove-EmptyFolder (Join-Path $support 'Sound/Audio')
+            Remove-EmptyFolder (Join-Path $support 'Sound')
+            Remove-EmptyFolder $support
+            Write-Host 'Campaign coupe removed. Your save files were left in place.'
+        }
         return
     }
 
+    if ($launcherUsesCoupe) {
+        throw 'Orange Lambo is active through the Mod Launcher. Apply a selection without Orange Lambo before using the standalone installer.'
+    }
     if (![IO.File]::Exists((Join-Path $folder.FullName 'assets.pak'))) {
         throw 'Select the Groundwork Simulator installation containing game.exe and assets.pak.'
     }
@@ -326,6 +361,7 @@ catch {
 finally {
     if ($candidate -and [IO.File]::Exists($candidate)) { [IO.File]::Delete($candidate) }
     if ($stage -and [IO.Directory]::Exists($stage)) { [IO.Directory]::Delete($stage, $true) }
+    if ($launcherLock) { $launcherLock.Dispose() }
     if ($held) { $mutex.ReleaseMutex() }
     if ($mutex) { $mutex.Dispose() }
 }
