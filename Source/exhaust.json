@@ -1,0 +1,27 @@
+{
+  "sources": [
+    "coupe_exhaust.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "coupe_exhaust_cabin_outlets",
+      "address": 5432243818,
+      "original": "488b85c0030000"
+    },
+    {
+      "symbol": "coupe_exhaust_world_outlets",
+      "address": 5432249719,
+      "original": "0f1085c0010000"
+    },
+    {
+      "symbol": "coupe_exhaust_particle_mask",
+      "address": 5432251857,
+      "original": "8b8590040000"
+    }
+  ],
+  "symbols": {
+    "coupe_exhaust_cabin_resume": 5432243825,
+    "coupe_exhaust_world_resume": 5432249726,
+    "coupe_exhaust_particle_resume": 5432251863
+  }
+}

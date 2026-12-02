@@ -1,0 +1,28 @@
+{
+  "sources": [
+    "coupe_fuel_prompt.S"
+  ],
+  "hooks": [
+    {
+      "address": 5447627839,
+      "symbol": "coupe_fuel_target_name",
+      "original": "e84c12d302",
+      "transfer": "call"
+    },
+    {
+      "address": 5447628551,
+      "symbol": "coupe_fuel_target_name",
+      "original": "e8840fd302",
+      "transfer": "call"
+    },
+    {
+      "address": 5447629348,
+      "symbol": "coupe_depot_fuel_target_name",
+      "original": "e8670cd302",
+      "transfer": "call"
+    }
+  ],
+  "symbols": {
+    "coupe_stock_fuel_target_name": 5495015056
+  }
+}

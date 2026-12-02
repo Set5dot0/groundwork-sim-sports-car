@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "coupe_entry_prompt.S"
+  ],
+  "hooks": [
+    {
+      "symbol": "coupe_context_entry_prompt",
+      "address": 5447656399,
+      "original": "488d158b2b5805"
+    },
+    {
+      "symbol": "coupe_overlay_entry_prompt",
+      "address": 5447868135,
+      "original": "488d1573f05405"
+    }
+  ],
+  "symbols": {
+    "coupe_context_entry_resume": 5447656406,
+    "coupe_overlay_entry_resume": 5447868142,
+    "coupe_stock_entry_format": 5537320801
+  }
+}

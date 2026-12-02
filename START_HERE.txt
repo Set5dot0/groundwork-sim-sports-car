@@ -1,5 +1,5 @@
 ORANGE LAMBO
-Campaign edition v0.1.13 for Groundwork Simulator 0.1.4.8, Windows x64
+Campaign edition v0.1.27 for Groundwork Simulator 0.1.4.8, Windows x64
 Single-player mod
 
 INSTALL ONCE
@@ -10,8 +10,8 @@ INSTALL ONCE
 3. Once setup succeeds, start Groundwork using Play in Steam. Open your
    regular single-player campaign or begin one on MAIN MAP v2.
 
-Run the new installer to update an existing v0.1.12 standalone install.
-To update v0.1.8 through v0.1.11, run Remove_Coupe.cmd from this ZIP first.
+Run the new installer to update an existing v0.1.24 standalone install.
+To update v0.1.8 through v0.1.17, run Remove_Coupe.cmd from this ZIP first.
 For earlier standalone editions, use the matching removal command.
 If using the Mod Launcher, close the game and use Play Vanilla once, then
 close the game again and run this standalone installer.
@@ -21,7 +21,7 @@ setup moves it to an Orange_Road_Coupe.backup-* folder next to game.exe.
 BUY AND DRIVE
 
 In the pause menu, open Machine Dealer > Machines & Equipment. Find
-Orange Lambo with the orange thumbnail. It costs EUR 1,000,000 in
+Orange Lambo. It costs EUR 1,000,000 in
 campaign funds. When you can afford it, leave a delivery bay clear and
 press Buy. The game delivers a new, owned coupe to an available bay.
 On MAIN MAP v2 the dealer uses the usual three delivery bays.
@@ -30,14 +30,15 @@ The coupe uses opaque grille and intake panels and hides the driver model
 while seated. Firmer springs, more damping, and earlier bump-stop support
 reduce bounce over uneven ground. The windshield and side windows have
 a stronger smoke tint. Both seats sit 75 mm lower in the cabin. The native
-lights follow the game controls. The calipers stay in position as the
-wheels spin. The service brakes apply one-third
+lights follow the game controls. All four calipers follow suspension travel while the rotors spin.
+The front calipers also follow steering. The service brakes apply one-third
 more torque and allow more longitudinal tire grip while braking. This
 targets about 25% less stopping time from the same speed.
 The forward speed limit is 120 km/h (about 75 mph). Entering the car starts
 the V10 companion. A Windows gameplay check is still pending.
 The game retries launching the sound app while you are seated. The app
 closes when you quit the game. The dealer shows the 1,950 kg empty chassis weight.
+The refueling prompt calls the car Lambo.
 The usual PU-44 controls still apply. Some fleet or HUD labels may say
 PU-44. For another coupe, make another dealer purchase.
 
@@ -55,3 +56,11 @@ to remove the campaign edition. When the current Mod Launcher manages the
 car, the remover clears the standalone record and keeps its active audio.
 The installer and remover leave your
 save files alone. Keep a copy of your usual save before trying a mod.
+
+The Machine Dealer shows the mod’s name and high-resolution thumbnail.
+
+Aim at the car and press E at the Enter Lambo prompt. The front and rear spring rates are 10% higher than in v0.1.14.
+
+Exhaust smoke starts at the model’s exhaust outlets.
+
+Rear preload targets about 20 mm more ride height at rest. Front and rear spring rates are 15% higher than in the previous version.

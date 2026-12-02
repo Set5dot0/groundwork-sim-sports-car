@@ -1,0 +1,33 @@
+{
+  "sources": [
+    "coupe_caliper_rig.S",
+    "coupe_calipers.c",
+    "coupe_caliper_pose.S"
+  ],
+  "hooks": [
+    {
+      "address": 5444109482,
+      "original": "4889bda0090000",
+      "symbol": "coupe_caliper_rig"
+    },
+    {
+      "address": 5433139289,
+      "original": "f30f1008f30f118d00010000",
+      "symbol": "coupe_caliper_presented_roll"
+    },
+    {
+      "address": 5443631581,
+      "original": "f30f10b402cc040000",
+      "symbol": "coupe_caliper_joint_roll"
+    }
+  ],
+  "symbols": {
+    "coupe_caliper_rig_resume": 5444109489,
+    "coupe_native_spawn_wheel": 5443562208,
+    "coupe_native_grow_queue": 5524257088,
+    "coupe_native_mesh_command": 5456178736,
+    "coupe_native_mesh_transform": 5535847088,
+    "coupe_caliper_presented_roll_continue": 5433139301,
+    "coupe_caliper_joint_roll_continue": 5443631590
+  }
+}
